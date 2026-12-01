@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoQuest — Educação Ambiental Gamificada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-icone">🌿</span><span class="logo-texto">EcoQuest</span></div>
+    <nav id="menu">
+      <button data-pagina="painel" class="ativo"><span class="ic">🏠</span><span class="rot">Painel</span></button>
+      <button data-pagina="registrar"><span class="ic">➕</span><span class="rot">Registrar hábito</span></button>
+      <button data-pagina="desafios"><span class="ic">🎯</span><span class="rot">Desafios</span></button>
+      <button data-pagina="conquistas"><span class="ic">🏆</span><span class="rot">Conquistas</span></button>
+      <button data-pagina="ranking"><span class="ic">📊</span><span class="rot">Ranking</span></button>
+      <button data-pagina="aprender"><span class="ic">📚</span><span class="rot">Aprender</span></button>
+      <button data-pagina="historico"><span class="ic">🧾</span><span class="rot">Histórico</span></button>
+    </nav>
+    <button id="btn-atualizar" class="btn-reset">↻ Atualizar dados do banco</button>
+  </aside>
+
+  <main>
+    <header class="topo">
+      <div>
+        <h1 id="titulo-pagina">Painel</h1>
+        <p id="subtitulo" class="sub"></p>
+      </div>
+      <div id="perfil-mini" class="perfil-mini"></div>
+    </header>
+    <section id="conteudo"></section>
+  </main>
+
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modal" class="modal escondido" role="dialog" aria-modal="true">
+    <div class="modal-caixa" id="modal-caixa"></div>
+  </div>
+  <canvas id="confete"></canvas>
+
+  <script src="js/dados.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

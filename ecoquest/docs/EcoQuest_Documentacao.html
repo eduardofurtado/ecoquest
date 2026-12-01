@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>EcoQuest — Documentação do Projeto</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  @page paisagem { size: A4 landscape; margin: 10mm; }
+  :root {
+    --verde: #15803d; --verde-escuro: #14532d; --verde-claro: #dcfce7; --verde-suave: #f0fdf4;
+    --roxo: #6d28d9; --roxo-claro: #ede9fe; --laranja: #c2410c; --laranja-claro: #fff1e2;
+    --texto: #1b2a21; --sub: #55655b; --borda: #d7e0d9; --fundo-cod: #f4f6f4;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--texto); font-size: 10.5pt; line-height: 1.5; margin: 0; background: #fff; }
+  h1 { font-size: 22pt; color: var(--verde-escuro); margin: 0 0 6pt; line-height: 1.2; }
+  h2 { font-size: 15pt; color: var(--verde-escuro); margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid var(--verde); break-after: avoid; }
+  h3 { font-size: 11.5pt; color: var(--verde); margin: 14pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: var(--fundo-cod); padding: 0 3pt; border-radius: 3px; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.4pt; line-height: 1.4; background: var(--fundo-cod); border: 1px solid var(--borda); border-left: 3px solid var(--verde); border-radius: 4px; padding: 7pt 9pt; margin: 0 0 9pt; white-space: pre-wrap; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 10pt; font-size: 9.3pt; break-inside: auto; }
+  th { background: var(--verde-escuro); color: #fff; text-align: left; padding: 4pt 6pt; font-weight: 600; }
+  td { padding: 4pt 6pt; border-bottom: 1px solid var(--borda); vertical-align: top; }
+  tr { break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f8faf8; }
+  .secao { break-before: page; }
+  .nota { background: var(--verde-suave); border: 1px solid #bbf7d0; border-left: 4px solid var(--verde); border-radius: 4px; padding: 7pt 10pt; margin: 0 0 10pt; break-inside: avoid; }
+  .aviso { background: var(--laranja-claro); border: 1px solid #fed7aa; border-left: 4px solid var(--laranja); border-radius: 4px; padding: 7pt 10pt; margin: 0 0 10pt; break-inside: avoid; }
+  .ok { color: var(--verde); font-weight: 700; }
+  .tag { display: inline-block; font-size: 8pt; font-weight: 700; padding: 0 5pt; border-radius: 3px; background: var(--verde-claro); color: var(--verde-escuro); }
+  .tag.roxo { background: var(--roxo-claro); color: var(--roxo); }
+
+  /* capa */
+  .capa { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .capa .faixa { background: linear-gradient(120deg, #15803d, #0d9488); color: #fff; border-radius: 10px; padding: 26pt 24pt; }
+  .capa .faixa h1 { color: #fff; font-size: 30pt; margin-bottom: 4pt; }
+  .capa .faixa p { font-size: 13pt; margin: 0; opacity: .95; }
+  .capa .icone { font-size: 46pt; line-height: 1; margin-bottom: 10pt; }
+  .capa .quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .capa .quadro div { border: 1px solid var(--borda); border-radius: 8px; padding: 10pt 12pt; }
+  .capa .quadro b { display: block; color: var(--verde-escuro); font-size: 9pt; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 3pt; }
+  .capa .rodape { color: var(--sub); font-size: 9.5pt; border-top: 1px solid var(--borda); padding-top: 8pt; }
+  .sumario { columns: 2; column-gap: 20pt; font-size: 10pt; }
+  .sumario li { break-inside: avoid; }
+
+  /* diagramas em caixas */
+  .fluxo { display: flex; align-items: stretch; gap: 6pt; margin: 4pt 0 10pt; break-inside: avoid; }
+  .fluxo .caixa { flex: 1; border: 1.5px solid var(--verde); border-radius: 6px; padding: 7pt; text-align: center; font-size: 9pt; background: var(--verde-suave); }
+  .fluxo .caixa b { display: block; font-size: 10pt; color: var(--verde-escuro); margin-bottom: 2pt; }
+  .fluxo .seta { align-self: center; font-size: 16pt; color: var(--verde); font-weight: 700; }
+  .cadeia { border: 1px solid var(--borda); border-radius: 6px; padding: 8pt 10pt; margin-bottom: 10pt; font-size: 9.3pt; break-inside: avoid; }
+  .cadeia .passo { display: flex; gap: 8pt; padding: 3pt 0; }
+  .cadeia .num { flex-shrink: 0; width: 18pt; height: 18pt; border-radius: 50%; background: var(--verde); color: #fff; font-weight: 700; font-size: 8.5pt; display: grid; place-items: center; }
+  .cadeia .sub { margin-left: 26pt; color: var(--sub); }
+
+  /* DER em página paisagem */
+  .pag-der { page: paisagem; break-before: page; }
+  .pag-der svg { width: 100%; height: auto; max-height: 178mm; display: block; }
+  .pag-der h2 { margin-bottom: 4pt; }
+
+  .pergunta { break-inside: avoid; margin-bottom: 9pt; }
+  .pergunta b { color: var(--verde-escuro); display: block; margin-bottom: 2pt; }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+</style>
+</head>
+<body>
+
+<!-- ============================ CAPA ============================ -->
+<section class="capa">
+  <div>
+    <div class="faixa">
+      <div class="icone">🌿</div>
+      <h1>EcoQuest</h1>
+      <p>Educação Ambiental Gamificada — Documentação do projeto de Banco de Dados</p>
+    </div>
+    <div style="height:16pt"></div>
+    <div class="quadro">
+      <div><b>Problema</b>Baixo engajamento em temas de sustentabilidade e falta de conscientização sobre o impacto ambiental das escolhas do dia a dia.</div>
+      <div><b>Solução</b>Banco de dados relacional que armazena perfil dos usuários, progresso, conquistas, hábitos e a pegada de carbono calculada, com um site gamificado por cima.</div>
+      <div><b>Tecnologias</b>MySQL 8.0 (triggers, procedures, views) · Node.js + Express (API REST) · HTML, CSS e JavaScript (front-end)</div>
+      <div><b>Entregas</b>Script SQL · DER · 10 testes automáticos · API · site funcionando integrado ao banco</div>
+    </div>
+    <div style="height:18pt"></div>
+    <h3 style="margin-top:0">Sumário</h3>
+    <ol class="sumario">
+      <li>Visão geral e arquitetura</li>
+      <li>Minimundo e regras de negócio</li>
+      <li>Diagrama Entidade-Relacionamento</li>
+      <li>Dicionário de dados (modelo físico)</li>
+      <li>Normalização e decisões de projeto</li>
+      <li>Triggers e procedures</li>
+      <li>Views e consultas</li>
+      <li>Testes do banco</li>
+      <li>API REST e segurança</li>
+      <li>Front-end</li>
+      <li>Problemas encontrados e soluções</li>
+      <li>Limitações e melhorias futuras</li>
+      <li>Como executar</li>
+      <li>Perguntas prováveis e respostas</li>
+    </ol>
+  </div>
+  <div class="rodape">Arquivos do projeto: <code>banco/ecoquest_mysql.sql</code>, <code>banco/testes.sql</code>, <code>der/DER_ecoquest.svg</code>, <code>api/server.js</code>, <code>site/</code></div>
+</section>
+
+<!-- ============================ 1 ============================ -->
+<section class="secao">
+  <h2>1. Visão geral e arquitetura</h2>
+  <p>O <b>EcoQuest</b> é um sistema em que o usuário registra hábitos do dia a dia (andar de bicicleta, comer uma refeição vegetariana, reciclar, usar o carro etc.). Para cada registro o sistema calcula quanto CO₂ foi <b>emitido</b> ou <b>evitado</b>. Para incentivar a mudança de comportamento, o sistema usa <b>gamificação</b>: o usuário ganha pontos de experiência (XP), sobe de nível, participa de desafios com prazo, desbloqueia conquistas (medalhas) e aparece em um ranking.</p>
+
+  <h3>Arquitetura em três camadas</h3>
+  <div class="fluxo">
+    <div class="caixa"><b>Front-end</b>site/ (HTML, CSS, JS)<br>Mostra as telas e envia as ações do usuário</div>
+    <div class="seta">→</div>
+    <div class="caixa"><b>API REST</b>api/server.js (Node + Express)<br>Recebe JSON, valida e executa SQL</div>
+    <div class="seta">→</div>
+    <div class="caixa"><b>Banco MySQL</b>ecoquest<br>Tabelas + <b>triggers</b> e <b>procedures</b> com as regras do jogo</div>
+  </div>
+  <div class="nota"><b>Decisão principal do projeto:</b> todas as regras de negócio (cálculo de CO₂, XP, nível, progresso de desafios e conquistas) ficam <b>dentro do banco de dados</b>, em triggers e procedures. A API só faz <code>SELECT</code> e <code>INSERT</code>. Assim, as regras valem para qualquer cliente que gravar no banco (site, aplicativo ou um comando SQL direto) e tudo acontece em uma única transação.</div>
+
+  <h3>Números do banco com os dados de exemplo</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Quantidade</th><th>Item</th><th>Quantidade</th></tr></thead>
+    <tbody>
+      <tr><td>Tabelas</td><td>11 (8 entidades + 3 associativas)</td><td>Usuários</td><td>6</td></tr>
+      <tr><td>Triggers</td><td>4</td><td>Hábitos cadastrados</td><td>11 em 5 categorias</td></tr>
+      <tr><td>Stored procedures</td><td>3</td><td>Registros de hábitos</td><td>36</td></tr>
+      <tr><td>Views</td><td>3</td><td>Desafios / Conquistas</td><td>5 / 8</td></tr>
+      <tr><td>Testes automáticos</td><td>10 (todos passaram)</td><td>Níveis</td><td>6 (Semente → Guardião da Terra)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="margin-top:16pt">2. Minimundo e regras de negócio</h2>
+  <p>As pessoas se engajam pouco com sustentabilidade e não sabem quanto as escolhas do dia a dia impactam o meio ambiente. O EcoQuest incentiva hábitos sustentáveis por meio de gamificação. Cada <b>usuário</b> registra <b>hábitos</b>, que pertencem a uma <b>categoria</b> (Transporte, Energia, Alimentação, Resíduos, Água). Cada hábito tem uma unidade (km, kWh, refeição, kg…) e um <b>fator de emissão</b> em kg de CO₂ por unidade.</p>
+  <ul>
+    <li><b>Fator positivo</b> = o hábito emite CO₂ (ex.: carro, 0,192 kg/km). <b>Fator negativo</b> = o hábito evita CO₂ em relação à alternativa comum (ex.: bicicleta no lugar do carro, −0,192 kg/km).</li>
+    <li><b>RN1:</b> o CO₂ de um registro é <code>quantidade × fator_emissao</code>, calculado automaticamente.</li>
+    <li><b>RN2:</b> cada registro dá ao usuário o XP definido no hábito. Hábitos sustentáveis valem mais XP.</li>
+    <li><b>RN3:</b> o nível do usuário é o maior nível cujo <code>xp_minimo</code> seja menor ou igual ao XP total.</li>
+    <li><b>RN4:</b> o usuário pode participar de <b>desafios</b> com prazo. Registros do hábito do desafio, dentro do período, aumentam o progresso. Ao atingir a meta, o desafio é concluído e o usuário recebe a recompensa em XP.</li>
+    <li><b>RN5:</b> existem 8 <b>conquistas</b> com critérios automáticos (ex.: 50 km de bicicleta, 7 dias seguidos, nota 10 em quiz). Cada conquista só pode ser obtida uma vez e dá XP de bônus.</li>
+    <li><b>RN6:</b> o usuário pode concluir <b>conteúdos educativos</b> (artigos, vídeos, quizzes). Cada conteúdo vale XP uma única vez.</li>
+    <li><b>RN7:</b> não são aceitos quantidade ≤ 0, desafio com data final antes da inicial, nota de quiz fora de 0–10 ou e-mail repetido.</li>
+  </ul>
+</section>
+
+<!-- ============================ 3 DER ============================ -->
+<section class="pag-der">
+  <h2>3. Diagrama Entidade-Relacionamento (modelo lógico)</h2>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 1010" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+  <marker id="um" viewBox="0 0 22 22" refX="22" refY="11" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M10 3 V19 M15 3 V19" stroke="#334155" stroke-width="2" fill="none"/>
+  </marker>
+  <marker id="muitos" viewBox="0 0 22 22" refX="22" refY="11" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M8 11 L22 2 M8 11 L22 11 M8 11 L22 20" stroke="#334155" stroke-width="2" fill="none"/>
+    <circle cx="4" cy="11" r="3.2" fill="#fff" stroke="#334155" stroke-width="2"/>
+  </marker>
+</defs>
+<rect width="1460" height="1010" fill="#ffffff"/>
+<text x="40" y="36" font-size="22" font-weight="700" fill="#14532d">EcoQuest — Diagrama Entidade-Relacionamento (modelo lógico)</text>
+<path d="M310 120 L410 120" stroke="#334155" stroke-width="1.6" fill="none" marker-start="url(#um)" marker-end="url(#muitos)"/>
+<text x="360" y="112" font-size="12" font-style="italic" fill="#475569" text-anchor="middle">classifica</text>
+<path d="M680 120 L780 120" stroke="#334155" stroke-width="1.6" fill="none" marker-start="url(#um)" marker-end="url(#muitos)"/>
+<text x="730" y="112" font-size="12" font-style="italic" fill="#475569" text-anchor="middle">obtém</text>
+<path d="M1150 120 L1050 120" stroke="#334155" stroke-width="1.6" fill="none" marker-start="url(#um)" marker-end="url(#muitos)"/>
+<text x="1100" y="112" font-size="12" font-style="italic" fill="#475569" text-anchor="middle">é obtida</text>
+<path d="M545 278 L545 370" stroke="#334155" stroke-width="1.6" fill="none" marker-start="url(#um)" marker-end="url(#muitos)"/>
+<text x="553" y="328" font-size="12" font-style="italic" fill="#475569" text-anchor="middle">registra</text>
+<path d="M410 250 L175 250 L175 370" stroke="#334155" stroke-width="1.6" fill="none" marker-start="url(#um)" marker-end="url(#muitos)"/>
+<text x="290" y="242" font-size="12" font-style="italic" fill="#475569" text-anchor="middle">participa</text>
+<path d="M680 250 L915 250 L915 370" stroke="#334155" stroke-width="1.6" fill="none" marker-start="url(#um)" marker-end="url(#muitos)"/>
+<text x="800" y="242" font-size="12" font-style="italic" fill="#475569" text-anchor="middle">estuda</text>
+<path d="M545 640 L545 544" stroke="#334155" stroke-width="1.6" fill="none" marker-start="url(#um)" marker-end="url(#muitos)"/>
+<text x="553" y="596" font-size="12" font-style="italic" fill="#475569" text-anchor="middle">é registrado</text>
+<path d="M410 720 L310 720" stroke="#334155" stroke-width="1.6" fill="none" marker-start="url(#um)" marker-end="url(#muitos)"/>
+<text x="360" y="712" font-size="12" font-style="italic" fill="#475569" text-anchor="middle">é alvo de</text>
+<path d="M175 640 L175 522" stroke="#334155" stroke-width="1.6" fill="none" marker-start="url(#um)" marker-end="url(#muitos)"/>
+<text x="183" y="585" font-size="12" font-style="italic" fill="#475569" text-anchor="middle">tem</text>
+<path d="M780 690 L680 690" stroke="#334155" stroke-width="1.6" fill="none" marker-start="url(#um)" marker-end="url(#muitos)"/>
+<text x="730" y="682" font-size="12" font-style="italic" fill="#475569" text-anchor="middle">agrupa</text>
+<path d="M1050 690 L1285 690 L1285 544" stroke="#334155" stroke-width="1.6" fill="none" marker-start="url(#um)" marker-end="url(#muitos)"/>
+<text x="1160" y="682" font-size="12" font-style="italic" fill="#475569" text-anchor="middle">agrupa</text>
+<path d="M1150 440 L1050 440" stroke="#334155" stroke-width="1.6" fill="none" marker-start="url(#um)" marker-end="url(#muitos)"/>
+<text x="1100" y="432" font-size="12" font-style="italic" fill="#475569" text-anchor="middle">é concluído</text>
+<g><rect x="40" y="60" width="270" height="130" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<path d="M40 68 a8 8 0 0 1 8 -8 h254 a8 8 0 0 1 8 8 v26 h-270 z" fill="#15803d"/>
+<text x="175.0" y="82" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">nivel</text>
+<text x="50" y="110" font-size="10.5" font-weight="700" fill="#b45309">PK</text>
+<text x="96" y="110" font-size="13" font-weight="700" fill="#0f172a" text-decoration="underline">id</text>
+<text x="300" y="110" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<rect x="42" y="117" width="266" height="22" fill="#f1f5f9"/>
+<text x="96" y="132" font-size="13" font-weight="400" fill="#0f172a">nome</text>
+<text x="300" y="132" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(50)</text>
+<text x="50" y="154" font-size="10.5" font-weight="700" fill="#64748b">UQ</text>
+<text x="96" y="154" font-size="13" font-weight="400" fill="#0f172a">xp_minimo</text>
+<text x="300" y="154" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<rect x="42" y="161" width="266" height="22" fill="#f1f5f9"/>
+<text x="96" y="176" font-size="13" font-weight="400" fill="#0f172a">icone</text>
+<text x="300" y="176" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(10)</text>
+</g>
+<g><rect x="410" y="60" width="270" height="218" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<path d="M410 68 a8 8 0 0 1 8 -8 h254 a8 8 0 0 1 8 8 v26 h-270 z" fill="#15803d"/>
+<text x="545.0" y="82" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">usuario</text>
+<text x="420" y="110" font-size="10.5" font-weight="700" fill="#b45309">PK</text>
+<text x="466" y="110" font-size="13" font-weight="700" fill="#0f172a" text-decoration="underline">id</text>
+<text x="670" y="110" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<rect x="412" y="117" width="266" height="22" fill="#f1f5f9"/>
+<text x="466" y="132" font-size="13" font-weight="400" fill="#0f172a">nome</text>
+<text x="670" y="132" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(100)</text>
+<text x="420" y="154" font-size="10.5" font-weight="700" fill="#64748b">UQ</text>
+<text x="466" y="154" font-size="13" font-weight="400" fill="#0f172a">email</text>
+<text x="670" y="154" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(120)</text>
+<rect x="412" y="161" width="266" height="22" fill="#f1f5f9"/>
+<text x="466" y="176" font-size="13" font-weight="400" fill="#0f172a">senha_hash</text>
+<text x="670" y="176" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(255)</text>
+<text x="466" y="198" font-size="13" font-weight="400" fill="#0f172a">cidade</text>
+<text x="670" y="198" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(80)</text>
+<rect x="412" y="205" width="266" height="22" fill="#f1f5f9"/>
+<text x="466" y="220" font-size="13" font-weight="400" fill="#0f172a">data_cadastro</text>
+<text x="670" y="220" font-size="11.5" fill="#64748b" text-anchor="end">DATE</text>
+<text x="466" y="242" font-size="13" font-weight="400" fill="#0f172a">xp_total</text>
+<text x="670" y="242" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<rect x="412" y="249" width="266" height="22" fill="#f1f5f9"/>
+<text x="420" y="264" font-size="10.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="466" y="264" font-size="13" font-weight="400" fill="#0f172a">nivel_id</text>
+<text x="670" y="264" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+</g>
+<g><rect x="780" y="60" width="270" height="108" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+<path d="M780 68 a8 8 0 0 1 8 -8 h254 a8 8 0 0 1 8 8 v26 h-270 z" fill="#6d28d9"/>
+<text x="915.0" y="82" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">usuario_conquista</text>
+<text x="790" y="110" font-size="10.5" font-weight="700" fill="#b45309">PK,FK</text>
+<text x="836" y="110" font-size="13" font-weight="700" fill="#0f172a" text-decoration="underline">usuario_id</text>
+<text x="1040" y="110" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<rect x="782" y="117" width="266" height="22" fill="#f1f5f9"/>
+<text x="790" y="132" font-size="10.5" font-weight="700" fill="#b45309">PK,FK</text>
+<text x="836" y="132" font-size="13" font-weight="700" fill="#0f172a" text-decoration="underline">conquista_id</text>
+<text x="1040" y="132" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="836" y="154" font-size="13" font-weight="400" fill="#0f172a">data_obtida</text>
+<text x="1040" y="154" font-size="11.5" fill="#64748b" text-anchor="end">DATE</text>
+</g>
+<g><rect x="1150" y="60" width="270" height="152" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<path d="M1150 68 a8 8 0 0 1 8 -8 h254 a8 8 0 0 1 8 8 v26 h-270 z" fill="#15803d"/>
+<text x="1285.0" y="82" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">conquista</text>
+<text x="1160" y="110" font-size="10.5" font-weight="700" fill="#b45309">PK</text>
+<text x="1206" y="110" font-size="13" font-weight="700" fill="#0f172a" text-decoration="underline">id</text>
+<text x="1410" y="110" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<rect x="1152" y="117" width="266" height="22" fill="#f1f5f9"/>
+<text x="1160" y="132" font-size="10.5" font-weight="700" fill="#64748b">UQ</text>
+<text x="1206" y="132" font-size="13" font-weight="400" fill="#0f172a">nome</text>
+<text x="1410" y="132" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(80)</text>
+<text x="1206" y="154" font-size="13" font-weight="400" fill="#0f172a">descricao</text>
+<text x="1410" y="154" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(255)</text>
+<rect x="1152" y="161" width="266" height="22" fill="#f1f5f9"/>
+<text x="1206" y="176" font-size="13" font-weight="400" fill="#0f172a">icone</text>
+<text x="1410" y="176" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(10)</text>
+<text x="1206" y="198" font-size="13" font-weight="400" fill="#0f172a">xp_bonus</text>
+<text x="1410" y="198" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+</g>
+<g><rect x="40" y="370" width="270" height="152" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+<path d="M40 378 a8 8 0 0 1 8 -8 h254 a8 8 0 0 1 8 8 v26 h-270 z" fill="#6d28d9"/>
+<text x="175.0" y="392" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">usuario_desafio</text>
+<text x="50" y="420" font-size="10.5" font-weight="700" fill="#b45309">PK,FK</text>
+<text x="96" y="420" font-size="13" font-weight="700" fill="#0f172a" text-decoration="underline">usuario_id</text>
+<text x="300" y="420" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<rect x="42" y="427" width="266" height="22" fill="#f1f5f9"/>
+<text x="50" y="442" font-size="10.5" font-weight="700" fill="#b45309">PK,FK</text>
+<text x="96" y="442" font-size="13" font-weight="700" fill="#0f172a" text-decoration="underline">desafio_id</text>
+<text x="300" y="442" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="96" y="464" font-size="13" font-weight="400" fill="#0f172a">progresso</text>
+<text x="300" y="464" font-size="11.5" fill="#64748b" text-anchor="end">DECIMAL(10,2)</text>
+<rect x="42" y="471" width="266" height="22" fill="#f1f5f9"/>
+<text x="96" y="486" font-size="13" font-weight="400" fill="#0f172a">status</text>
+<text x="300" y="486" font-size="11.5" fill="#64748b" text-anchor="end">ENUM</text>
+<text x="96" y="508" font-size="13" font-weight="400" fill="#0f172a">data_conclusao</text>
+<text x="300" y="508" font-size="11.5" fill="#64748b" text-anchor="end">DATE</text>
+</g>
+<g><rect x="410" y="370" width="270" height="174" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<path d="M410 378 a8 8 0 0 1 8 -8 h254 a8 8 0 0 1 8 8 v26 h-270 z" fill="#15803d"/>
+<text x="545.0" y="392" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">registro_habito</text>
+<text x="420" y="420" font-size="10.5" font-weight="700" fill="#b45309">PK</text>
+<text x="466" y="420" font-size="13" font-weight="700" fill="#0f172a" text-decoration="underline">id</text>
+<text x="670" y="420" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<rect x="412" y="427" width="266" height="22" fill="#f1f5f9"/>
+<text x="420" y="442" font-size="10.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="466" y="442" font-size="13" font-weight="400" fill="#0f172a">usuario_id</text>
+<text x="670" y="442" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="420" y="464" font-size="10.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="466" y="464" font-size="13" font-weight="400" fill="#0f172a">habito_id</text>
+<text x="670" y="464" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<rect x="412" y="471" width="266" height="22" fill="#f1f5f9"/>
+<text x="466" y="486" font-size="13" font-weight="400" fill="#0f172a">data_registro</text>
+<text x="670" y="486" font-size="11.5" fill="#64748b" text-anchor="end">DATE</text>
+<text x="466" y="508" font-size="13" font-weight="400" fill="#0f172a">quantidade</text>
+<text x="670" y="508" font-size="11.5" fill="#64748b" text-anchor="end">DECIMAL(10,2)</text>
+<rect x="412" y="515" width="266" height="22" fill="#f1f5f9"/>
+<text x="466" y="530" font-size="13" font-weight="400" fill="#0f172a">co2_kg</text>
+<text x="670" y="530" font-size="11.5" fill="#64748b" text-anchor="end">DECIMAL(10,3)</text>
+</g>
+<g><rect x="780" y="370" width="270" height="130" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+<path d="M780 378 a8 8 0 0 1 8 -8 h254 a8 8 0 0 1 8 8 v26 h-270 z" fill="#6d28d9"/>
+<text x="915.0" y="392" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">usuario_conteudo</text>
+<text x="790" y="420" font-size="10.5" font-weight="700" fill="#b45309">PK,FK</text>
+<text x="836" y="420" font-size="13" font-weight="700" fill="#0f172a" text-decoration="underline">usuario_id</text>
+<text x="1040" y="420" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<rect x="782" y="427" width="266" height="22" fill="#f1f5f9"/>
+<text x="790" y="442" font-size="10.5" font-weight="700" fill="#b45309">PK,FK</text>
+<text x="836" y="442" font-size="13" font-weight="700" fill="#0f172a" text-decoration="underline">conteudo_id</text>
+<text x="1040" y="442" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="836" y="464" font-size="13" font-weight="400" fill="#0f172a">data_conclusao</text>
+<text x="1040" y="464" font-size="11.5" fill="#64748b" text-anchor="end">DATE</text>
+<rect x="782" y="471" width="266" height="22" fill="#f1f5f9"/>
+<text x="836" y="486" font-size="13" font-weight="400" fill="#0f172a">nota_quiz</text>
+<text x="1040" y="486" font-size="11.5" fill="#64748b" text-anchor="end">DECIMAL(4,2)</text>
+</g>
+<g><rect x="1150" y="370" width="270" height="174" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<path d="M1150 378 a8 8 0 0 1 8 -8 h254 a8 8 0 0 1 8 8 v26 h-270 z" fill="#15803d"/>
+<text x="1285.0" y="392" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">conteudo_educativo</text>
+<text x="1160" y="420" font-size="10.5" font-weight="700" fill="#b45309">PK</text>
+<text x="1206" y="420" font-size="13" font-weight="700" fill="#0f172a" text-decoration="underline">id</text>
+<text x="1410" y="420" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<rect x="1152" y="427" width="266" height="22" fill="#f1f5f9"/>
+<text x="1160" y="442" font-size="10.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="1206" y="442" font-size="13" font-weight="400" fill="#0f172a">categoria_id</text>
+<text x="1410" y="442" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="1206" y="464" font-size="13" font-weight="400" fill="#0f172a">titulo</text>
+<text x="1410" y="464" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(150)</text>
+<rect x="1152" y="471" width="266" height="22" fill="#f1f5f9"/>
+<text x="1206" y="486" font-size="13" font-weight="400" fill="#0f172a">tipo</text>
+<text x="1410" y="486" font-size="11.5" fill="#64748b" text-anchor="end">ENUM</text>
+<text x="1206" y="508" font-size="13" font-weight="400" fill="#0f172a">resumo</text>
+<text x="1410" y="508" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(255)</text>
+<rect x="1152" y="515" width="266" height="22" fill="#f1f5f9"/>
+<text x="1206" y="530" font-size="13" font-weight="400" fill="#0f172a">xp</text>
+<text x="1410" y="530" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+</g>
+<g><rect x="40" y="640" width="270" height="218" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<path d="M40 648 a8 8 0 0 1 8 -8 h254 a8 8 0 0 1 8 8 v26 h-270 z" fill="#15803d"/>
+<text x="175.0" y="662" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">desafio</text>
+<text x="50" y="690" font-size="10.5" font-weight="700" fill="#b45309">PK</text>
+<text x="96" y="690" font-size="13" font-weight="700" fill="#0f172a" text-decoration="underline">id</text>
+<text x="300" y="690" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<rect x="42" y="697" width="266" height="22" fill="#f1f5f9"/>
+<text x="50" y="712" font-size="10.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="96" y="712" font-size="13" font-weight="400" fill="#0f172a">habito_id</text>
+<text x="300" y="712" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="96" y="734" font-size="13" font-weight="400" fill="#0f172a">titulo</text>
+<text x="300" y="734" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(100)</text>
+<rect x="42" y="741" width="266" height="22" fill="#f1f5f9"/>
+<text x="96" y="756" font-size="13" font-weight="400" fill="#0f172a">descricao</text>
+<text x="300" y="756" font-size="11.5" fill="#64748b" text-anchor="end">TEXT</text>
+<text x="96" y="778" font-size="13" font-weight="400" fill="#0f172a">meta</text>
+<text x="300" y="778" font-size="11.5" fill="#64748b" text-anchor="end">DECIMAL(10,2)</text>
+<rect x="42" y="785" width="266" height="22" fill="#f1f5f9"/>
+<text x="96" y="800" font-size="13" font-weight="400" fill="#0f172a">data_inicio</text>
+<text x="300" y="800" font-size="11.5" fill="#64748b" text-anchor="end">DATE</text>
+<text x="96" y="822" font-size="13" font-weight="400" fill="#0f172a">data_fim</text>
+<text x="300" y="822" font-size="11.5" fill="#64748b" text-anchor="end">DATE</text>
+<rect x="42" y="829" width="266" height="22" fill="#f1f5f9"/>
+<text x="96" y="844" font-size="13" font-weight="400" fill="#0f172a">xp_recompensa</text>
+<text x="300" y="844" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+</g>
+<g><rect x="410" y="640" width="270" height="174" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<path d="M410 648 a8 8 0 0 1 8 -8 h254 a8 8 0 0 1 8 8 v26 h-270 z" fill="#15803d"/>
+<text x="545.0" y="662" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">habito</text>
+<text x="420" y="690" font-size="10.5" font-weight="700" fill="#b45309">PK</text>
+<text x="466" y="690" font-size="13" font-weight="700" fill="#0f172a" text-decoration="underline">id</text>
+<text x="670" y="690" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<rect x="412" y="697" width="266" height="22" fill="#f1f5f9"/>
+<text x="420" y="712" font-size="10.5" font-weight="700" fill="#1d4ed8">FK</text>
+<text x="466" y="712" font-size="13" font-weight="400" fill="#0f172a">categoria_id</text>
+<text x="670" y="712" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<text x="466" y="734" font-size="13" font-weight="400" fill="#0f172a">descricao</text>
+<text x="670" y="734" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(150)</text>
+<rect x="412" y="741" width="266" height="22" fill="#f1f5f9"/>
+<text x="466" y="756" font-size="13" font-weight="400" fill="#0f172a">unidade</text>
+<text x="670" y="756" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(20)</text>
+<text x="466" y="778" font-size="13" font-weight="400" fill="#0f172a">fator_emissao</text>
+<text x="670" y="778" font-size="11.5" fill="#64748b" text-anchor="end">DECIMAL(8,4)</text>
+<rect x="412" y="785" width="266" height="22" fill="#f1f5f9"/>
+<text x="466" y="800" font-size="13" font-weight="400" fill="#0f172a">xp_por_registro</text>
+<text x="670" y="800" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+</g>
+<g><rect x="780" y="640" width="270" height="108" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<path d="M780 648 a8 8 0 0 1 8 -8 h254 a8 8 0 0 1 8 8 v26 h-270 z" fill="#15803d"/>
+<text x="915.0" y="662" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">categoria</text>
+<text x="790" y="690" font-size="10.5" font-weight="700" fill="#b45309">PK</text>
+<text x="836" y="690" font-size="13" font-weight="700" fill="#0f172a" text-decoration="underline">id</text>
+<text x="1040" y="690" font-size="11.5" fill="#64748b" text-anchor="end">INT</text>
+<rect x="782" y="697" width="266" height="22" fill="#f1f5f9"/>
+<text x="790" y="712" font-size="10.5" font-weight="700" fill="#64748b">UQ</text>
+<text x="836" y="712" font-size="13" font-weight="400" fill="#0f172a">nome</text>
+<text x="1040" y="712" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(50)</text>
+<text x="836" y="734" font-size="13" font-weight="400" fill="#0f172a">icone</text>
+<text x="1040" y="734" font-size="11.5" fill="#64748b" text-anchor="end">VARCHAR(10)</text>
+</g>
+<rect x="40" y="900" width="1380" height="80" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="60" y="926" font-size="14" font-weight="700" fill="#0f172a">Legenda</text>
+<path d="M60 952 L130 952" stroke="#334155" stroke-width="1.6" marker-start="url(#um)" marker-end="url(#muitos)"/>
+<text x="145" y="956" font-size="13" fill="#0f172a">lado ‖ = exatamente 1  ·  lado o&lt; = 0 ou muitos (N)</text>
+<rect x="520" y="942" width="18" height="18" rx="3" fill="#15803d"/><text x="545" y="956" font-size="13" fill="#0f172a">Entidade</text>
+<rect x="640" y="942" width="18" height="18" rx="3" fill="#6d28d9"/><text x="665" y="956" font-size="13" fill="#0f172a">Tabela associativa (relacionamento N:N)</text>
+<text x="960" y="956" font-size="13" fill="#0f172a"><tspan font-weight="700" fill="#b45309">PK</tspan> chave primária   <tspan font-weight="700" fill="#1d4ed8">FK</tspan> chave estrangeira   <tspan font-weight="700" fill="#64748b">UQ</tspan> único</text>
+</svg>
+</section>
+
+<section class="secao">
+  <h2>3. Diagrama Entidade-Relacionamento — explicação</h2>
+  <p>O DER foi desenhado na <b>notação pé de galinha</b> (Crow's Foot). As caixas <b>verdes</b> são entidades e as <b>roxas</b> são tabelas associativas, que resolvem os relacionamentos N:N. O lado com duas barras (‖) significa “exatamente 1”, e o lado com círculo e pé de galinha (o&lt;) significa “zero ou muitos”.</p>
+  <table>
+    <thead><tr><th>Relacionamento</th><th>Cardinalidade</th><th>Como foi implementado</th></tr></thead>
+    <tbody>
+      <tr><td>Nível <i>classifica</i> Usuário</td><td>1 : N</td><td>FK <code>usuario.nivel_id</code></td></tr>
+      <tr><td>Usuário <i>registra</i> RegistroHábito</td><td>1 : N</td><td>FK <code>registro_habito.usuario_id</code></td></tr>
+      <tr><td>Hábito <i>é registrado em</i> RegistroHábito</td><td>1 : N</td><td>FK <code>registro_habito.habito_id</code></td></tr>
+      <tr><td>Categoria <i>agrupa</i> Hábito</td><td>1 : N</td><td>FK <code>habito.categoria_id</code></td></tr>
+      <tr><td>Categoria <i>agrupa</i> ConteúdoEducativo</td><td>1 : N</td><td>FK <code>conteudo_educativo.categoria_id</code></td></tr>
+      <tr><td>Hábito <i>é alvo de</i> Desafio</td><td>1 : N</td><td>FK <code>desafio.habito_id</code></td></tr>
+      <tr><td>Usuário <i>participa de</i> Desafio</td><td><b>N : N</b></td><td>Tabela <code>usuario_desafio</code> (PK composta) com <code>progresso</code>, <code>status</code> e <code>data_conclusao</code></td></tr>
+      <tr><td>Usuário <i>obtém</i> Conquista</td><td><b>N : N</b></td><td>Tabela <code>usuario_conquista</code> (PK composta) com <code>data_obtida</code></td></tr>
+      <tr><td>Usuário <i>estuda</i> ConteúdoEducativo</td><td><b>N : N</b></td><td>Tabela <code>usuario_conteudo</code> (PK composta) com <code>data_conclusao</code> e <code>nota_quiz</code></td></tr>
+    </tbody>
+  </table>
+  <div class="nota"><b>Por que tabelas associativas?</b> Um usuário participa de vários desafios e um desafio tem vários participantes. Esse relacionamento N:N não pode ser representado só com uma FK, então criamos uma tabela no meio. A chave primária composta <code>(usuario_id, desafio_id)</code> também impede que o mesmo usuário entre duas vezes no mesmo desafio. E os atributos do relacionamento (progresso, status) ficam nela, porque pertencem ao par usuário–desafio, não a um dos dois sozinho.</div>
+
+  <h3>Entidade RegistroHábito: entidade ou relacionamento?</h3>
+  <p><code>registro_habito</code> também liga Usuário e Hábito, mas recebeu uma <b>chave própria</b> (<code>id</code>) em vez de PK composta. O motivo: o mesmo usuário pode registrar o mesmo hábito várias vezes, inclusive no mesmo dia. Cada registro é um <b>evento</b> independente, por isso é tratado como entidade.</p>
+</section>
+
+<!-- ============================ 4 ============================ -->
+<section class="secao">
+  <h2>4. Dicionário de dados (modelo físico)</h2>
+  <p>Todas as tabelas usam o motor <b>InnoDB</b> (suporta transações e chaves estrangeiras) e o conjunto de caracteres <b>utf8mb4</b> (aceita acentos e emojis, usados nos ícones). Legenda: <span class="tag">PK</span> chave primária, <span class="tag roxo">FK</span> chave estrangeira.</p>
+  <table>
+    <thead><tr><th style="width:23%">Tabela</th><th>Colunas principais</th><th style="width:33%">Restrições</th></tr></thead>
+    <tbody>
+      <tr><td><b>nivel</b></td><td>id PK, nome, xp_minimo, icone</td><td>xp_minimo UNIQUE</td></tr>
+      <tr><td><b>usuario</b></td><td>id PK, nome, email, senha_hash, cidade, data_cadastro, xp_total, nivel_id FK</td><td>email UNIQUE; CHECK xp_total ≥ 0; data_cadastro DEFAULT hoje</td></tr>
+      <tr><td><b>categoria</b></td><td>id PK, nome, icone</td><td>nome UNIQUE</td></tr>
+      <tr><td><b>habito</b></td><td>id PK, categoria_id FK, descricao, unidade, fator_emissao DECIMAL(8,4), xp_por_registro</td><td>CHECK xp_por_registro ≥ 0</td></tr>
+      <tr><td><b>registro_habito</b></td><td>id PK, usuario_id FK, habito_id FK, data_registro, quantidade DECIMAL(10,2), co2_kg DECIMAL(10,3)</td><td>CHECK quantidade &gt; 0; índice (usuario_id, data_registro); ON DELETE CASCADE no usuário</td></tr>
+      <tr><td><b>desafio</b></td><td>id PK, habito_id FK, titulo, descricao, meta, data_inicio, data_fim, xp_recompensa</td><td>CHECK data_fim ≥ data_inicio; CHECK meta &gt; 0</td></tr>
+      <tr><td><b>usuario_desafio</b></td><td>(usuario_id, desafio_id) PK/FK, progresso, status ENUM, data_conclusao</td><td>status ∈ {em_andamento, concluido, falhou}</td></tr>
+      <tr><td><b>conquista</b></td><td>id PK, nome, descricao, icone, xp_bonus</td><td>nome UNIQUE</td></tr>
+      <tr><td><b>usuario_conquista</b></td><td>(usuario_id, conquista_id) PK/FK, data_obtida</td><td>PK impede conquista repetida</td></tr>
+      <tr><td><b>conteudo_educativo</b></td><td>id PK, categoria_id FK, titulo, tipo ENUM, resumo, xp</td><td>tipo ∈ {artigo, video, quiz}</td></tr>
+      <tr><td><b>usuario_conteudo</b></td><td>(usuario_id, conteudo_id) PK/FK, data_conclusao, nota_quiz</td><td>CHECK nota_quiz entre 0 e 10 (ou NULL)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Escolhas de tipos de dados</h3>
+  <ul>
+    <li><b>DECIMAL em vez de FLOAT</b> para quantidade, fator e CO₂: DECIMAL guarda o valor exato, enquanto FLOAT tem erros de arredondamento binário (0,1 + 0,2 ≠ 0,3). Isso importa para somas e relatórios.</li>
+    <li><b>ENUM</b> para <code>status</code> e <code>tipo</code>: só existem poucos valores possíveis e o banco rejeita qualquer outro.</li>
+    <li><b>DATE</b> para datas (sem hora), pois o registro é por dia.</li>
+    <li><b>DEFAULT (CURRENT_DATE)</b>: default com expressão, recurso do MySQL 8.0.13+.</li>
+    <li><b>CHECK</b>: o MySQL só passou a <i>respeitar</i> CHECK na versão 8.0.16 (antes ele aceitava a sintaxe mas ignorava). Por isso o projeto exige MySQL 8.0.16 ou superior.</li>
+  </ul>
+
+  <h3>Chaves estrangeiras: CASCADE ou RESTRICT?</h3>
+  <ul>
+    <li>Tabelas que pertencem ao usuário (registros, participações, conquistas obtidas, conteúdos concluídos) usam <b>ON DELETE CASCADE</b>: se o usuário for excluído, os dados dele são apagados juntos. Isso evita registros órfãos e atende ao direito de exclusão de dados pessoais (LGPD).</li>
+    <li>FKs para tabelas de catálogo (hábito, categoria, nível, desafio, conquista) usam o padrão <b>RESTRICT</b>: não é possível apagar um hábito que já tem registros, para não perder o histórico.</li>
+  </ul>
+</section>
+
+<!-- ============================ 5 ============================ -->
+<section class="secao">
+  <h2>5. Normalização e decisões de projeto</h2>
+  <h3>Primeira Forma Normal (1FN)</h3>
+  <p>Todos os atributos são atômicos e não há grupos repetidos. Exemplo: em vez de guardar uma lista de conquistas dentro de <code>usuario</code> (ex.: “1,3,8”), cada conquista obtida é uma linha em <code>usuario_conquista</code>.</p>
+  <h3>Segunda Forma Normal (2FN)</h3>
+  <p>As tabelas com chave composta (<code>usuario_desafio</code>, <code>usuario_conquista</code>, <code>usuario_conteudo</code>) não têm dependência parcial. Por exemplo, <code>progresso</code> depende do par (usuário, desafio) inteiro, e não só do usuário ou só do desafio. Dados que dependem só do desafio (título, meta) ficam em <code>desafio</code>.</p>
+  <h3>Terceira Forma Normal (3FN)</h3>
+  <p>Não há dependências transitivas entre atributos não-chave. O nome da categoria não fica repetido em cada hábito: fica em <code>categoria</code>, e o hábito guarda só a FK. Da mesma forma, nome e ícone do nível ficam em <code>nivel</code>.</p>
+
+  <h3>Redundâncias controladas (desnormalização consciente)</h3>
+  <p>Três colunas guardam valores que poderiam ser calculados. Isso foi feito de propósito:</p>
+  <table>
+    <thead><tr><th>Coluna</th><th>Poderia ser calculada como</th><th>Por que foi armazenada</th></tr></thead>
+    <tbody>
+      <tr><td><code>registro_habito.co2_kg</code></td><td>quantidade × habito.fator_emissao</td><td><b>Preserva o histórico:</b> se um dia o fator de emissão for atualizado com dados mais precisos, os registros antigos mantêm o valor calculado na época. Também deixa os relatórios mais rápidos.</td></tr>
+      <tr><td><code>usuario.xp_total</code></td><td>soma do XP de registros, desafios, conquistas e conteúdos</td><td>O ranking e o painel leem o XP o tempo todo. Somar quatro tabelas a cada leitura seria caro.</td></tr>
+      <tr><td><code>usuario.nivel_id</code></td><td>maior nível com xp_minimo ≤ xp_total</td><td>Mesmo motivo: leitura rápida.</td></tr>
+    </tbody>
+  </table>
+  <div class="nota">O risco de guardar valores derivados é eles ficarem <b>inconsistentes</b>. Esse risco foi tratado assim: essas colunas são atualizadas <b>só por triggers e procedures</b>, e o teste <b>T6</b> confere que o nível de todo usuário bate com o XP dele.</div>
+
+  <h2 style="margin-top:16pt">6. Triggers e procedures</h2>
+  <h3>Stored procedures</h3>
+  <table>
+    <thead><tr><th style="width:30%">Procedure</th><th>O que faz</th></tr></thead>
+    <tbody>
+      <tr><td><code>sp_adicionar_xp(usuario, xp)</code></td><td>Soma o XP ao usuário e recalcula o nível. É a única forma de alterar XP, o que centraliza a regra RN3.</td></tr>
+      <tr><td><code>sp_conceder_conquista(usuario, conquista, data)</code></td><td>Se o usuário ainda não tem a conquista, insere em <code>usuario_conquista</code> e chama <code>sp_adicionar_xp</code> com o bônus.</td></tr>
+      <tr><td><code>sp_verificar_conquistas(usuario, data)</code></td><td>Confere os critérios das 8 conquistas com consultas de agregação (SUM, COUNT, GROUP BY … HAVING) e chama <code>sp_conceder_conquista</code> para as que foram atingidas.</td></tr>
+    </tbody>
+  </table>
+  <h3>Triggers</h3>
+  <table>
+    <thead><tr><th style="width:30%">Trigger</th><th style="width:20%">Momento</th><th>O que faz</th></tr></thead>
+    <tbody>
+      <tr><td><code>trg_registro_calcula_co2</code></td><td>BEFORE INSERT em registro_habito</td><td>Busca o fator do hábito e preenche <code>NEW.co2_kg</code>.</td></tr>
+      <tr><td><code>trg_registro_gamificacao</code></td><td>AFTER INSERT em registro_habito</td><td>Dá o XP do hábito, avança o progresso dos desafios ativos do mesmo hábito e verifica conquistas.</td></tr>
+      <tr><td><code>trg_desafio_conclusao</code></td><td>BEFORE UPDATE em usuario_desafio</td><td>Se o progresso atingiu a meta, muda o status para <code>concluido</code>, grava a data e paga a recompensa.</td></tr>
+      <tr><td><code>trg_conteudo_concluido</code></td><td>AFTER INSERT em usuario_conteudo</td><td>Dá o XP do conteúdo e verifica conquistas (Estudioso, Mestre do Quiz).</td></tr>
+    </tbody>
+  </table>
+  <p><b>Por que BEFORE em uns e AFTER em outros?</b> Um trigger <b>BEFORE</b> pode alterar a linha que está sendo gravada (<code>SET NEW.co2_kg = …</code>), por isso é usado para calcular o CO₂ e mudar o status do desafio. Um trigger <b>AFTER</b> roda depois que a linha já existe, então as consultas de conquistas já “enxergam” o registro novo.</p>
+</section>
+
+<section class="secao">
+  <h3 style="margin-top:0">Exemplo: o que acontece com um único INSERT</h3>
+  <p>O site envia apenas: <code>INSERT INTO registro_habito (usuario_id, habito_id, data_registro, quantidade) VALUES (1, 7, '2026-11-29', 1);</code> (uma refeição vegetariana). A partir daí, o banco faz sozinho:</p>
+  <div class="cadeia">
+    <div class="passo"><span class="num">1</span><div><b>trg_registro_calcula_co2</b> (BEFORE INSERT): co2_kg = 1 × (−2,4) = <b>−2,4 kg</b> (evitado).</div></div>
+    <div class="passo"><span class="num">2</span><div>A linha é gravada em <code>registro_habito</code>.</div></div>
+    <div class="passo"><span class="num">3</span><div><b>trg_registro_gamificacao</b> (AFTER INSERT) chama <code>sp_adicionar_xp</code>: <b>+8 XP</b>.</div></div>
+    <div class="passo"><span class="num">4</span><div>O mesmo trigger faz <code>UPDATE usuario_desafio</code> no desafio “Prato Verde”: progresso 4 → 5.</div></div>
+    <div class="sub">↳ <b>trg_desafio_conclusao</b> (BEFORE UPDATE): 5 ≥ meta 5, status = concluido, <b>+100 XP</b>.</div>
+    <div class="passo"><span class="num">5</span><div><code>sp_verificar_conquistas</code>: agora há 5 refeições vegetarianas, conquista “Prato Verde”, <b>+60 XP</b>.</div></div>
+    <div class="passo"><span class="num">6</span><div>Total: <b>+168 XP</b>. Esse é exatamente o valor que o teste T7 confere.</div></div>
+  </div>
+  <div class="nota"><b>Atomicidade:</b> no InnoDB, os triggers fazem parte da mesma transação do comando que os disparou. Se qualquer passo falhar (por exemplo, uma restrição CHECK), <b>tudo é desfeito</b>: o registro não fica gravado sem o XP, nem o XP sem o registro.</div>
+
+  <h2 style="margin-top:16pt">7. Views e consultas</h2>
+  <table>
+    <thead><tr><th style="width:26%">View</th><th>O que mostra</th><th style="width:30%">Recursos de SQL</th></tr></thead>
+    <tbody>
+      <tr><td><code>vw_ranking</code></td><td>Posição, nome, cidade, nível, XP e nº de conquistas de cada usuário</td><td>Função de janela <code>RANK() OVER (ORDER BY …)</code>, LEFT JOIN, subconsulta correlacionada</td></tr>
+      <tr><td><code>vw_pegada_mensal</code></td><td>CO₂ emitido, evitado e saldo por usuário e mês</td><td><code>SUM(CASE WHEN …)</code>, <code>DATE_FORMAT</code>, GROUP BY</td></tr>
+      <tr><td><code>vw_pegada_categoria</code></td><td>Saldo de CO₂ por usuário e categoria</td><td>JOIN de 3 tabelas, GROUP BY</td></tr>
+    </tbody>
+  </table>
+  <p><b>RANK() × ROW_NUMBER():</b> RANK dá a mesma posição para empates (dois usuários com 500 XP ficam ambos em 2º e o próximo é 4º). ROW_NUMBER numeraria 2º e 3º arbitrariamente. Para um ranking, RANK é mais justo.</p>
+  <h3>Consultas de exemplo incluídas no script</h3>
+  <ul>
+    <li>Categoria que mais emite CO₂ (JOIN + GROUP BY + ORDER BY).</li>
+    <li>Progresso percentual nos desafios: <code>LEAST(progresso / meta, 1) * 100</code>.</li>
+    <li>Usuários sem nenhuma conquista: <code>NOT EXISTS</code>.</li>
+    <li>Hábito sustentável mais praticado (<code>WHERE fator_emissao &lt; 0</code> + <code>LIMIT 1</code>).</li>
+    <li>XP que falta para o próximo nível (subconsulta com <code>MIN</code>).</li>
+  </ul>
+</section>
+
+<!-- ============================ 8 ============================ -->
+<section class="secao">
+  <h2>8. Testes do banco</h2>
+  <p>O arquivo <code>banco/testes.sql</code> recria o banco do zero e executa 10 verificações automáticas. Cada uma devolve <b>OK</b> ou <b>FALHOU</b>. Os testes que alteram dados (T7 a T9) rodam dentro de <code>START TRANSACTION … ROLLBACK</code>, então o banco termina igual ao original. Resultado no MySQL 8.0.45: <span class="ok">10 de 10 OK</span>, sem nenhum erro.</p>
+  <table>
+    <thead><tr><th style="width:8%">Teste</th><th>O que verifica</th><th style="width:10%">Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>T1</td><td>Carga dos dados: 6 níveis, 11 hábitos, 6 usuários, 36 registros, 16 conquistas obtidas</td><td class="ok">OK</td></tr>
+      <tr><td>T2</td><td>O trigger calculou o CO₂ de todos os registros (co2_kg = quantidade × fator)</td><td class="ok">OK</td></tr>
+      <tr><td>T3</td><td>Progresso dos desafios do usuário 1: 22,5 km / 4 refeições / 5,5 kg / 3 banhos</td><td class="ok">OK</td></tr>
+      <tr><td>T4</td><td>Desafios que atingiram a meta foram marcados como concluídos, com data</td><td class="ok">OK</td></tr>
+      <tr><td>T5</td><td>Conquistas certas para o usuário 1 (Primeiro Passo, Constância Verde, Carbono Negativo)</td><td class="ok">OK</td></tr>
+      <tr><td>T6</td><td>O nível de todos os usuários é coerente com o XP</td><td class="ok">OK</td></tr>
+      <tr><td>T7</td><td>Um novo registro conclui desafio e libera conquista: +168 XP</td><td class="ok">OK</td></tr>
+      <tr><td>T8</td><td>Quiz com nota 10 libera “Mestre do Quiz” e “Estudioso”: +140 XP</td><td class="ok">OK</td></tr>
+      <tr><td>T9</td><td>O banco recusa: quantidade 0, e-mail repetido, FK inválida, datas invertidas, nota 11</td><td class="ok">OK</td></tr>
+      <tr><td>T10</td><td>As 3 views retornam dados</td><td class="ok">OK</td></tr>
+    </tbody>
+  </table>
+  <p>O T9 usa uma procedure auxiliar com <code>DECLARE CONTINUE HANDLER FOR SQLEXCEPTION</code> e <code>PREPARE/EXECUTE</code>. Ela tenta executar o comando inválido e marca OK se o banco gerar erro, ou seja, se a restrição funcionou.</p>
+  <h3>Teste de integração (site → API → banco)</h3>
+  <p>A API também foi testada com o banco real. Registrar uma refeição vegetariana e concluir um quiz com nota 10 pela API resultou em <b>+308 XP</b> (168 + 140), mudança de nível (Muda → Árvore), desafio concluído e 3 conquistas novas, exatamente o esperado. Depois os dados de teste foram removidos e o estado do banco foi comparado com o original: idêntico.</p>
+
+  <h2 style="margin-top:16pt">9. API REST e segurança</h2>
+  <table>
+    <thead><tr><th style="width:9%">Método</th><th style="width:38%">Rota</th><th>Função</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/api/saude</code></td><td>Testa a conexão (versão do MySQL e data do servidor)</td></tr>
+      <tr><td>GET</td><td><code>/api/estado</code></td><td>Devolve as 11 tabelas que o site usa</td></tr>
+      <tr><td>POST</td><td><code>/api/registros</code></td><td>Registra um hábito (dispara os triggers)</td></tr>
+      <tr><td>POST</td><td><code>/api/desafios/:id/participantes</code></td><td>Usuário entra em um desafio</td></tr>
+      <tr><td>POST</td><td><code>/api/conteudos/:id/conclusoes</code></td><td>Conclui um conteúdo ou quiz (com nota)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="secao">
+  <h3 style="margin-top:0">Medidas de segurança</h3>
+  <ul>
+    <li><b>Prepared statements contra SQL Injection:</b> todos os valores vindos do usuário vão como parâmetros <code>?</code> (<code>pool.execute(sql, [valores])</code>), nunca concatenados no texto do SQL.</li>
+    <li><b>Princípio do menor privilégio:</b> a API não usa o <code>root</code>. Foi criado o usuário <code>ecoquest_app</code>, que só tem <code>SELECT, INSERT, UPDATE, DELETE</code> no banco <code>ecoquest</code>. Ele não consegue apagar tabelas (<code>DROP</code>), alterar estrutura (<code>ALTER</code>) nem ver outros bancos.</li>
+    <li><b>Triggers com privilégio do DEFINER:</b> os triggers rodam com as permissões de quem os criou, por isso o usuário da API não precisa de permissão para executar procedures.</li>
+    <li><b>Dados sensíveis não saem do servidor:</b> <code>senha_hash</code> e <code>email</code> nunca são enviados ao navegador.</li>
+    <li><b>Senha fora do código:</b> as credenciais ficam no arquivo <code>api/.env</code>, que está no <code>.gitignore</code> e não vai para o repositório.</li>
+    <li><b>Defesa em camadas:</b> a API valida os dados (tipos, formato da data, data futura) e o banco valida de novo com CHECK, FK, UNIQUE e NOT NULL.</li>
+  </ul>
+  <h3>Tradução de erros do MySQL em respostas HTTP</h3>
+  <table>
+    <thead><tr><th style="width:18%">Erro MySQL</th><th>Significado</th><th style="width:22%">Resposta HTTP</th></tr></thead>
+    <tbody>
+      <tr><td>1062</td><td>Chave duplicada (ex.: entrar 2× no mesmo desafio)</td><td>409 Conflict</td></tr>
+      <tr><td>1452 / 1216</td><td>Chave estrangeira inválida (ex.: hábito inexistente)</td><td>400 Bad Request</td></tr>
+      <tr><td>3819</td><td>Restrição CHECK violada (ex.: quantidade 0)</td><td>400 Bad Request</td></tr>
+      <tr><td>1048</td><td>Campo NOT NULL vazio</td><td>400 Bad Request</td></tr>
+      <tr><td>outros</td><td>Erro inesperado (registrado no console do servidor)</td><td>500</td></tr>
+    </tbody>
+  </table>
+  <h3>Configurações do driver mysql2</h3>
+  <ul>
+    <li><code>decimalNumbers: true</code>: por padrão o driver devolve DECIMAL como texto (para não perder precisão). Como os valores são pequenos, convertemos para número.</li>
+    <li><code>dateStrings: true</code>: DATE volta como texto “2026-11-29”. Sem isso viria um objeto Date com fuso horário, e a data poderia “voltar um dia”.</li>
+    <li><b>Pool de conexões</b> (até 5): reaproveita conexões em vez de abrir uma nova a cada requisição.</li>
+  </ul>
+
+  <h2 style="margin-top:16pt">10. Front-end</h2>
+  <p>Site de página única feito com HTML, CSS e JavaScript puros (sem framework), com 7 telas:</p>
+  <div class="duas">
+    <ul>
+      <li><b>Painel:</b> nível e barra de XP, CO₂ emitido/evitado nos últimos 30 dias, sequência de dias, gráfico dos últimos 7 dias, pegada por categoria.</li>
+      <li><b>Registrar hábito:</b> escolhe o hábito, mostra a prévia de CO₂ e XP antes de salvar.</li>
+      <li><b>Desafios:</b> progresso, prazo, participantes, botão “Participar”.</li>
+      <li><b>Conquistas:</b> medalhas obtidas e progresso das bloqueadas.</li>
+    </ul>
+    <ul>
+      <li><b>Ranking:</b> pódio e tabela.</li>
+      <li><b>Aprender:</b> artigos, vídeos e quizzes que valem XP.</li>
+      <li><b>Histórico:</b> todos os registros e a pegada mensal (mesma lógica da <code>vw_pegada_mensal</code>).</li>
+      <li>Funciona no computador e no celular (layout responsivo).</li>
+    </ul>
+  </div>
+  <h3>Como o site sabe que o usuário ganhou uma conquista?</h3>
+  <p>O site <b>não</b> calcula as regras. Antes de cada ação ele tira uma “fotografia” do estado do usuário (nível, conquistas, desafios concluídos). Depois envia o POST, recarrega os dados do banco com <code>GET /api/estado</code> e compara o antes com o depois. O que apareceu de novo (conquista, nível, desafio concluído) vira uma animação de comemoração. Assim, a única fonte da verdade é o banco.</p>
+</section>
+
+<!-- ============================ 11-13 ============================ -->
+<section class="secao">
+  <h2>11. Problemas encontrados e como foram resolvidos</h2>
+  <table>
+    <thead><tr><th style="width:34%">Problema</th><th>Causa e solução</th></tr></thead>
+    <tbody>
+      <tr><td>Arquivo de resultado dos testes ficou vazio</td><td>A opção <code>--tee</code> do cliente MySQL só grava a saída no modo interativo. Solução: redirecionar a saída do comando para o arquivo.</td></tr>
+      <tr><td>Acentos apareciam errados no resultado (ex.: “Guardi├úo”)</td><td>Problema só de exibição: o PowerShell leu a saída UTF-8 com a página de código do console do Windows (CP850). Os dados no banco estão corretos.</td></tr>
+      <tr><td>API rodando no WSL não achava o MySQL do Windows</td><td>No WSL2, “localhost” é a máquina Linux, não o Windows, e o IP do Windows muda a cada reinicialização. Solução: a API lê o gateway padrão em <code>/proc/net/route</code> e descobre o IP sozinha (<code>DB_HOST=auto</code>).</td></tr>
+      <tr><td>Hábito inexistente devolvia erro 500 em vez de 400</td><td>Com um usuário de privilégio limitado, o MySQL informa a falha de FK com o código 1216 (sem detalhes da tabela pai) em vez de 1452. Solução: tratar os dois códigos.</td></tr>
+      <tr><td>“EADDRINUSE: address already in use :::3000”</td><td>Já havia outro servidor ocupando a porta 3000. Solução: encerrar o outro processo. A API agora mostra uma mensagem clara explicando o que fazer.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="margin-top:16pt">12. Limitações e melhorias futuras</h2>
+  <ul>
+    <li><b>Sem login:</b> o site usa sempre o usuário 1. Melhoria: tela de login com senha em <b>bcrypt</b> e sessão/JWT, usando a coluna <code>senha_hash</code> que já existe.</li>
+    <li><b>Status “falhou” dos desafios:</b> existe no ENUM, mas nada o aplica automaticamente quando o prazo vence. Melhoria: um <code>EVENT</code> agendado do MySQL que rode todo dia e marque desafios vencidos.</li>
+    <li><b>Perguntas dos quizzes</b> estão no JavaScript. Melhoria: tabelas <code>pergunta</code>, <code>alternativa</code> e <code>resposta_usuario</code>.</li>
+    <li><b>Excluir um registro não desfaz o XP</b> (não há trigger AFTER DELETE). A API não oferece exclusão, mas seria necessário tratar isso antes de oferecer.</li>
+    <li><b>data_conclusao do desafio</b> usa a data em que o banco processou, não a data do registro que completou a meta.</li>
+    <li><b>Fatores de emissão aproximados</b>, para fins didáticos. Num sistema real eles devem vir de fontes oficiais (por exemplo, os fatores de emissão da matriz elétrica divulgados pelo governo).</li>
+  </ul>
+
+  <h2 style="margin-top:16pt">13. Como executar</h2>
+  <ol>
+    <li><b>Criar o banco</b> (PowerShell, na pasta <code>banco</code>):
+      <pre>&amp; "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p -e "source ecoquest_mysql.sql"</pre></li>
+    <li><b>(Opcional) Rodar os testes:</b>
+      <pre>&amp; "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p -t -e "source testes.sql"</pre></li>
+    <li><b>Criar o usuário da API</b> (uma vez só): mesmo comando com <code>source criar_usuario_app.sql</code>.</li>
+    <li><b>Iniciar a API</b> (terminal do WSL):
+      <pre>cd ~/Proj/ecoquest/api
+npm install     # só na primeira vez
+npm start</pre></li>
+    <li>Abrir <b>http://localhost:3000</b> no navegador.</li>
+  </ol>
+</section>
+
+<!-- ============================ 14 ============================ -->
+<section class="secao">
+  <h2>14. Perguntas prováveis do professor e respostas</h2>
+
+  <div class="pergunta"><b>1. Por que colocar as regras em triggers e não no código da aplicação?</b>
+  Para garantir consistência independentemente de quem grava no banco: site, aplicativo ou SQL manual. Também por atomicidade: o registro e todos os seus efeitos (XP, nível, desafio, conquista) acontecem na mesma transação. Além disso, a disciplina é de banco de dados, e isso mostra o uso de recursos do SGBD.</div>
+
+  <div class="pergunta"><b>2. E se um trigger der erro no meio?</b>
+  O InnoDB desfaz tudo, inclusive o INSERT original, porque os triggers fazem parte da transação do comando. Nunca fica um registro sem XP ou XP sem registro.</div>
+
+  <div class="pergunta"><b>3. Guardar co2_kg não é redundância? Isso não fere a 3FN?</b>
+  É uma redundância controlada e proposital. Ela preserva o valor histórico caso o fator de emissão mude e acelera os relatórios. A consistência é garantida porque só o trigger preenche a coluna, e o teste T2 confere todos os registros.</div>
+
+  <div class="pergunta"><b>4. Como você representou os relacionamentos muitos-para-muitos?</b>
+  Com tabelas associativas (<code>usuario_desafio</code>, <code>usuario_conquista</code>, <code>usuario_conteudo</code>), cuja PK composta é formada pelas duas FKs. Os atributos do relacionamento, como progresso e nota, ficam nelas.</div>
+
+  <div class="pergunta"><b>5. Qual a diferença entre trigger BEFORE e AFTER, e por que usou cada um?</b>
+  BEFORE roda antes de gravar e pode modificar <code>NEW</code>: usei para calcular o CO₂ e para mudar o status do desafio. AFTER roda depois que a linha existe: usei para dar XP e verificar conquistas, porque as consultas precisam enxergar o registro novo.</div>
+
+  <div class="pergunta"><b>6. Por que o fator de emissão pode ser negativo?</b>
+  Para representar CO₂ <i>evitado</i>. Ir de bicicleta em vez de carro evita a emissão do carro. Com o sinal, o saldo do usuário é só um <code>SUM(co2_kg)</code>: negativo significa que ele evitou mais do que emitiu.</div>
+
+  <div class="pergunta"><b>7. O banco está normalizado? Até qual forma normal?</b>
+  Até a 3FN, com exceção consciente de três colunas derivadas (<code>co2_kg</code>, <code>xp_total</code>, <code>nivel_id</code>), justificadas por desempenho e histórico e mantidas por triggers.</div>
+
+  <div class="pergunta"><b>8. Como você evita SQL Injection?</b>
+  Usando prepared statements: os valores vão como parâmetros <code>?</code> e o driver os envia separados do comando SQL, então nunca são interpretados como código.</div>
+
+  <div class="pergunta"><b>9. Por que não usar o usuário root na aplicação?</b>
+  Princípio do menor privilégio: se a aplicação for invadida, o atacante só consegue mexer nos dados do <code>ecoquest</code>. Não consegue apagar tabelas, criar usuários nem acessar outros bancos.</div>
+
+  <div class="pergunta"><b>10. Por que ON DELETE CASCADE em algumas FKs e não em outras?</b>
+  CASCADE nas tabelas que pertencem ao usuário: ao excluir o usuário, os dados dele vão junto (LGPD, sem órfãos). RESTRICT nos catálogos, para não perder histórico ao apagar um hábito ou desafio que já foi usado.</div>
+
+  <div class="pergunta"><b>11. Por que DECIMAL e não FLOAT?</b>
+  FLOAT guarda aproximações binárias e acumula erro em somas. DECIMAL guarda o valor exato, o que importa para totais de CO₂.</div>
+
+  <div class="pergunta"><b>12. Como você testou?</b>
+  Com 10 testes SQL automáticos (<code>testes.sql</code>) que conferem cálculos, triggers, restrições e views, sendo que os que alteram dados usam ROLLBACK. E com um teste de integração pela API no banco real, comparando o estado antes e depois.</div>
+
+  <div class="pergunta"><b>13. O que é RANK() OVER e por que não ORDER BY simples?</b>
+  É uma função de janela (MySQL 8+). Ela numera as linhas segundo uma ordenação sem agrupar o resultado, e trata empates com a mesma posição.</div>
+
+  <div class="pergunta"><b>14. Como o site descobre que o usuário subiu de nível se a regra está no banco?</b>
+  Ele compara o estado antes e depois da ação (fotografia × dados recarregados). Tudo o que mudou foi feito pelos triggers.</div>
+</section>
+
+</body>
+</html>

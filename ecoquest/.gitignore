@@ -1,0 +1,4 @@
+node_modules/
+api/.env
+banco/criar_usuario_app.sql
+banco/resultado*.txt

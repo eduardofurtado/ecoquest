@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>EcoQuest — Guia de Estudo para a Apresentação</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  :root { --verde:#15803d; --escuro:#14532d; --claro:#dcfce7; --suave:#f0fdf4; --roxo:#6d28d9; --roxo-cl:#ede9fe;
+          --lar:#c2410c; --lar-cl:#fff1e2; --texto:#1b2a21; --sub:#55655b; --borda:#d7e0d9; --cod:#f4f6f4; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--texto); font-size: 10.5pt; line-height: 1.5; margin: 0; background:#fff; }
+  h1 { font-size: 24pt; color: var(--escuro); margin: 0 0 4pt; }
+  h2 { font-size: 15pt; color: var(--escuro); margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid var(--verde); break-after: avoid; }
+  h3 { font-size: 11.5pt; color: var(--verde); margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; } ul, ol { margin: 0 0 8pt; padding-left: 18pt; } li { margin-bottom: 2pt; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: var(--cod); padding: 0 3pt; border-radius: 3px; }
+  pre { font-family: Consolas, monospace; font-size: 8.6pt; line-height: 1.42; background: var(--cod); border: 1px solid var(--borda);
+        border-left: 3px solid var(--verde); border-radius: 4px; padding: 7pt 9pt; margin: 0 0 8pt; white-space: pre-wrap; break-inside: avoid; }
+  pre .c { color: #15803d; font-style: italic; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 10pt; font-size: 9.3pt; }
+  th { background: var(--escuro); color: #fff; text-align: left; padding: 4pt 6pt; font-weight: 600; }
+  td { padding: 4pt 6pt; border-bottom: 1px solid var(--borda); vertical-align: top; }
+  tr { break-inside: avoid; } tbody tr:nth-child(even) td { background: #f8faf8; }
+  .secao { break-before: page; }
+  .caixa { border-radius: 6px; padding: 8pt 11pt; margin: 0 0 10pt; break-inside: avoid; }
+  .verde { background: var(--suave); border: 1px solid #bbf7d0; border-left: 4px solid var(--verde); }
+  .roxa { background: var(--roxo-cl); border: 1px solid #ddd6fe; border-left: 4px solid var(--roxo); }
+  .laranja { background: var(--lar-cl); border: 1px solid #fed7aa; border-left: 4px solid var(--lar); }
+  .fala { font-size: 11.5pt; line-height: 1.6; }
+  .conceito { break-inside: avoid; margin-bottom: 8pt; padding-bottom: 6pt; border-bottom: 1px dashed var(--borda); }
+  .conceito b.t { color: var(--escuro); font-size: 11pt; }
+  .conceito .ex { color: var(--sub); font-size: 9.6pt; }
+  .q { break-inside: avoid; margin-bottom: 9pt; }
+  .q b { display: block; color: var(--escuro); }
+  .ex-n { display: inline-block; min-width: 22pt; font-weight: 700; color: var(--verde); }
+  .capa { background: linear-gradient(120deg,#15803d,#0d9488); color:#fff; border-radius: 10px; padding: 22pt 22pt; margin-bottom: 14pt; }
+  .capa h1 { color:#fff; } .capa p { margin:0; font-size: 12pt; opacity:.95; }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+  .pequeno { font-size: 9pt; color: var(--sub); }
+  .check li { list-style: "☐  "; }
+</style>
+</head>
+<body>
+
+<div class="capa">
+  <h1>🌿 Guia de Estudo — EcoQuest</h1>
+  <p>Tudo o que você precisa saber para explicar o projeto e responder ao professor sozinho.</p>
+</div>
+
+<div class="caixa roxa">
+  <b>Como estudar com este guia (≈ 1h30)</b>
+  <ol style="margin:4pt 0 0">
+    <li><b>Hoje:</b> leia as partes 1 a 4 (apresentação, conceitos, tabelas e código).</li>
+    <li><b>Hoje, no Workbench:</b> faça os <b>12 exercícios</b> da parte 7 <i>sem olhar o gabarito</i>. Digitar SQL é o que dá segurança na hora.</li>
+    <li><b>Amanhã de manhã:</b> releia a parte 1 em voz alta e as perguntas da parte 5.</li>
+  </ol>
+</div>
+
+<h2>1. Apresentação de 1 minuto (decore a ideia, não as palavras)</h2>
+<div class="caixa verde fala">
+  “O problema que eu recebi foi o <b>baixo engajamento das pessoas com sustentabilidade</b>: elas não sabem quanto as escolhas do dia a dia impactam o meio ambiente.
+  <br><br>
+  A minha solução é o <b>EcoQuest</b>, um site gamificado. O usuário registra hábitos, como andar de bicicleta, comer carne ou reciclar, e o sistema calcula quanto <b>CO₂ ele emitiu ou evitou</b>. Cada registro dá <b>XP</b>, o usuário sobe de nível, participa de desafios e ganha conquistas.
+  <br><br>
+  O coração do projeto é o <b>banco MySQL</b>: são 11 tabelas, e <b>todas as regras do jogo ficam dentro do banco</b>, em 4 triggers e 3 procedures. O site só manda um INSERT, e o próprio banco calcula o CO₂, soma o XP, atualiza o nível, avança os desafios e dá as conquistas, tudo numa única transação. Eu testei isso com 10 testes em SQL e 20 testes na API.”
+</div>
+<p class="pequeno">Depois disso: mostre o DER, registre uma refeição vegetariana no site (fecha o desafio “Prato Verde” e aparece o confete) e mostre no Workbench que o registro chegou com o CO₂ calculado.</p>
+
+<h3>O projeto em 4 peças</h3>
+<table>
+  <thead><tr><th style="width:22%">Peça</th><th style="width:30%">Arquivo</th><th>O que faz (uma frase)</th></tr></thead>
+  <tbody>
+    <tr><td><b>Banco de dados</b></td><td><code>banco/ecoquest_mysql.sql</code></td><td>Cria as tabelas, os triggers, as procedures e as views, e insere dados de exemplo.</td></tr>
+    <tr><td><b>DER</b></td><td><code>der/DER_ecoquest.svg</code></td><td>Desenho das tabelas e dos relacionamentos.</td></tr>
+    <tr><td><b>API</b></td><td><code>api/server.js</code></td><td>Programa em Node.js que recebe os pedidos do site e executa SQL no MySQL.</td></tr>
+    <tr><td><b>Site</b></td><td><code>site/</code></td><td>As telas (HTML, CSS, JavaScript) que o usuário vê.</td></tr>
+  </tbody>
+</table>
+<p><b>Caminho de um clique:</b> o usuário clica em “Registrar” → o site manda um JSON para a API → a API faz <code>INSERT INTO registro_habito</code> → os <b>triggers</b> disparam no MySQL → o site recarrega os dados e mostra o que mudou.</p>
+
+<!-- ============================================================ -->
+<section class="secao">
+<h2>2. Conceitos de banco de dados (em linguagem simples, com exemplo do projeto)</h2>
+
+<div class="conceito"><b class="t">Chave primária (PK)</b>: a coluna que identifica cada linha de forma única; não pode repetir nem ser nula.<br>
+<span class="ex">Ex.: <code>usuario.id</code>. Dois usuários nunca têm o mesmo id.</span></div>
+
+<div class="conceito"><b class="t">Chave estrangeira (FK)</b>: uma coluna que aponta para a PK de outra tabela; o banco não deixa apontar para algo que não existe.<br>
+<span class="ex">Ex.: <code>registro_habito.habito_id</code> aponta para <code>habito.id</code>. Registrar o hábito 999 dá erro, porque ele não existe.</span></div>
+
+<div class="conceito"><b class="t">Cardinalidade 1:N</b> (um para muitos): uma linha de A se liga a várias de B, mas cada B tem só um A. A FK fica do lado “N”.<br>
+<span class="ex">Ex.: uma categoria tem vários hábitos; cada hábito tem uma categoria → FK <code>habito.categoria_id</code>.</span></div>
+
+<div class="conceito"><b class="t">Cardinalidade N:N</b> (muitos para muitos) e <b class="t">tabela associativa</b>: não dá para resolver com uma FK só, então cria-se uma tabela no meio, com as duas FKs.<br>
+<span class="ex">Ex.: um usuário participa de vários desafios e um desafio tem vários usuários → tabela <code>usuario_desafio</code>.</span></div>
+
+<div class="conceito"><b class="t">Chave primária composta</b>: PK formada por mais de uma coluna.<br>
+<span class="ex">Ex.: <code>usuario_desafio</code> tem PK <code>(usuario_id, desafio_id)</code>. Isso impede o mesmo usuário de entrar duas vezes no mesmo desafio (erro 1062).</span></div>
+
+<div class="conceito"><b class="t">UNIQUE</b>: o valor não pode se repetir (mas a coluna não é a PK). <span class="ex">Ex.: <code>usuario.email</code>.</span></div>
+
+<div class="conceito"><b class="t">CHECK</b>: uma regra que todo valor precisa cumprir. <span class="ex">Ex.: <code>CHECK (quantidade &gt; 0)</code>, <code>CHECK (data_fim &gt;= data_inicio)</code>. O MySQL só passou a obedecer CHECK na versão 8.0.16.</span></div>
+
+<div class="conceito"><b class="t">ENUM</b>: a coluna só aceita valores de uma lista. <span class="ex">Ex.: <code>status ENUM('em_andamento','concluido','falhou')</code>.</span></div>
+
+<div class="conceito"><b class="t">NOT NULL / DEFAULT</b>: obrigatório / valor automático se não for informado. <span class="ex">Ex.: <code>data_registro DATE NOT NULL DEFAULT (CURRENT_DATE)</code>: se não informar a data, vale a de hoje.</span></div>
+
+<div class="conceito"><b class="t">ON DELETE CASCADE × RESTRICT</b>: o que acontece com os “filhos” ao apagar o “pai”. CASCADE apaga junto; RESTRICT (o padrão) proíbe apagar.<br>
+<span class="ex">Ex.: apagar um usuário apaga os registros dele (CASCADE). Apagar um hábito que já tem registros dá erro (RESTRICT).</span></div>
+
+<div class="conceito"><b class="t">Normalização</b>: organizar as tabelas para não repetir informação.<br>
+<b>1FN</b>: cada campo tem um valor só, sem listas (as conquistas não são “1,3,8” numa coluna; cada uma é uma linha).
+<b>2FN</b>: em PK composta, cada coluna depende da chave inteira (<code>progresso</code> depende do par usuário+desafio).
+<b>3FN</b>: uma coluna não depende de outra coluna que não seja chave (o nome da categoria fica em <code>categoria</code>, não repetido em cada hábito).</div>
+
+<div class="conceito"><b class="t">Desnormalização consciente</b>: guardar um valor calculado de propósito. <span class="ex">Ex.: <code>co2_kg</code>, <code>xp_total</code> e <code>nivel_id</code>, guardados por desempenho e para manter o histórico. Só os triggers mexem neles.</span></div>
+
+<div class="conceito"><b class="t">Trigger (gatilho)</b>: código que o banco executa <i>sozinho</i> quando acontece um INSERT, UPDATE ou DELETE numa tabela.
+<b>BEFORE</b> roda antes de gravar e pode alterar a linha (<code>NEW.coluna</code>); <b>AFTER</b> roda depois que a linha já existe.</div>
+
+<div class="conceito"><b class="t">Stored procedure</b>: uma “função” guardada no banco, chamada com <code>CALL nome(...)</code>. <span class="ex">Ex.: <code>sp_adicionar_xp(1, 8)</code> soma 8 XP ao usuário 1 e recalcula o nível.</span></div>
+
+<div class="conceito"><b class="t">View</b>: uma consulta salva com nome, usada como se fosse uma tabela. Não guarda dados: executa a consulta toda vez. <span class="ex">Ex.: <code>SELECT * FROM vw_ranking;</code></span></div>
+
+<div class="conceito"><b class="t">Transação e ACID</b>: um grupo de comandos que acontece <b>todo ou nada</b>. <code>START TRANSACTION</code> … <code>COMMIT</code> grava; <code>ROLLBACK</code> desfaz.
+<b>A</b>tomicidade (tudo ou nada), <b>C</b>onsistência (regras respeitadas), <b>I</b>solamento (uma transação não atrapalha a outra), <b>D</b>urabilidade (depois do COMMIT não se perde). Os triggers rodam <i>dentro</i> da transação do INSERT.</div>
+
+<div class="conceito"><b class="t">Índice</b>: estrutura que acelera buscas (como o índice de um livro). <span class="ex">Ex.: <code>idx_registro_usuario_data (usuario_id, data_registro)</code> acelera “registros do usuário X no período Y”. Toda PK, FK e UNIQUE também cria índice.</span></div>
+
+<div class="conceito"><b class="t">INNER JOIN × LEFT JOIN</b>: o INNER traz só as linhas que têm par nas duas tabelas; o LEFT traz <i>todas</i> as da esquerda, mesmo sem par (as colunas da direita vêm NULL).
+<span class="ex">Ex.: para listar todos os usuários com a contagem de registros, inclusive quem tem 0, use LEFT JOIN.</span></div>
+
+<div class="conceito"><b class="t">GROUP BY / HAVING</b>: GROUP BY junta as linhas em grupos para usar COUNT, SUM, AVG, MAX e MIN. <b>WHERE</b> filtra <i>antes</i> de agrupar; <b>HAVING</b> filtra <i>depois</i> (pode usar COUNT/SUM).</div>
+
+<div class="conceito"><b class="t">Subconsulta</b>: um SELECT dentro de outro. <span class="ex">Ex.: <code>WHERE xp_total &gt; (SELECT AVG(xp_total) FROM usuario)</code>.</span>
+<b>Correlacionada</b>: a subconsulta usa uma coluna da consulta de fora e roda uma vez por linha. <b>EXISTS / NOT EXISTS</b>: verifica se a subconsulta devolve alguma linha.</div>
+
+<div class="conceito"><b class="t">Função de janela</b> (<code>RANK() OVER (ORDER BY …)</code>): calcula algo olhando para outras linhas <i>sem agrupar</i> o resultado. RANK dá a mesma posição em empates; ROW_NUMBER não.</div>
+</section>
+
+<!-- ============================================================ -->
+<section class="secao">
+<h2>3. As 11 tabelas, uma linha cada</h2>
+<table>
+  <thead><tr><th style="width:26%">Tabela</th><th>Para que serve</th><th style="width:22%">Tipo</th></tr></thead>
+  <tbody>
+    <tr><td><code>usuario</code></td><td>Os jogadores: nome, e-mail, cidade, XP total e nível atual</td><td>entidade</td></tr>
+    <tr><td><code>nivel</code></td><td>Os 6 níveis (Semente → Guardião da Terra) e o XP mínimo de cada um</td><td>entidade (catálogo)</td></tr>
+    <tr><td><code>categoria</code></td><td>Transporte, Energia, Alimentação, Resíduos, Água</td><td>entidade (catálogo)</td></tr>
+    <tr><td><code>habito</code></td><td>Os 11 hábitos, com unidade, fator de emissão e XP</td><td>entidade (catálogo)</td></tr>
+    <tr><td><code>registro_habito</code></td><td>Cada vez que alguém registra um hábito (quantidade, data, CO₂ calculado)</td><td>entidade (evento)</td></tr>
+    <tr><td><code>desafio</code></td><td>Desafios com meta, período e recompensa em XP</td><td>entidade</td></tr>
+    <tr><td><code>usuario_desafio</code></td><td>Quem participa de qual desafio, com progresso e status</td><td>associativa (N:N)</td></tr>
+    <tr><td><code>conquista</code></td><td>As 8 medalhas e o bônus de XP de cada uma</td><td>entidade (catálogo)</td></tr>
+    <tr><td><code>usuario_conquista</code></td><td>Quem ganhou qual conquista, e quando</td><td>associativa (N:N)</td></tr>
+    <tr><td><code>conteudo_educativo</code></td><td>Artigos, vídeos e quizzes</td><td>entidade</td></tr>
+    <tr><td><code>usuario_conteudo</code></td><td>Quem concluiu qual conteúdo, e a nota no quiz</td><td>associativa (N:N)</td></tr>
+  </tbody>
+</table>
+<p><b>Por que <code>registro_habito</code> não é associativa?</b> Porque o mesmo usuário pode registrar o mesmo hábito várias vezes, até no mesmo dia. Uma PK (usuario_id, habito_id) impediria isso, então ela tem um <code>id</code> próprio. Cada registro é um <i>evento</i>.</p>
+<p><b>Fator de emissão:</b> positivo = <b>emite</b> CO₂ (carro: 0,192 kg/km). Negativo = <b>evita</b> CO₂ em relação à alternativa comum (bicicleta no lugar do carro: −0,192 kg/km). Assim o saldo do usuário é só um <code>SUM(co2_kg)</code>.</p>
+
+<h2 style="margin-top:14pt">4. O código explicado linha por linha</h2>
+<h3>4.1 Trigger que calcula o CO₂ (BEFORE INSERT)</h3>
+<pre>CREATE TRIGGER trg_registro_calcula_co2
+BEFORE INSERT ON registro_habito       <span class="c">-- roda ANTES de gravar cada novo registro</span>
+FOR EACH ROW                           <span class="c">-- uma vez para cada linha inserida</span>
+BEGIN
+    DECLARE v_fator DECIMAL(8,4);      <span class="c">-- variável local</span>
+    SELECT fator_emissao INTO v_fator  <span class="c">-- busca o fator do hábito que está sendo registrado</span>
+      FROM habito WHERE id = NEW.habito_id;   <span class="c">-- NEW = a linha que está chegando</span>
+    SET NEW.co2_kg = NEW.quantidade * v_fator; <span class="c">-- preenche o CO2 antes de gravar</span>
+END</pre>
+<p><b>Por que BEFORE?</b> Porque só um trigger BEFORE pode alterar <code>NEW</code>. Num AFTER, a linha já foi gravada.</p>
+
+<h3>4.2 Trigger da gamificação (AFTER INSERT)</h3>
+<pre>CREATE TRIGGER trg_registro_gamificacao
+AFTER INSERT ON registro_habito FOR EACH ROW
+BEGIN
+    DECLARE v_xp INT;
+    SELECT xp_por_registro INTO v_xp FROM habito WHERE id = NEW.habito_id;
+    CALL sp_adicionar_xp(NEW.usuario_id, v_xp);     <span class="c">-- 1) dá o XP do hábito</span>
+
+    UPDATE usuario_desafio ud                         <span class="c">-- 2) avança os desafios...</span>
+      JOIN desafio d ON d.id = ud.desafio_id
+       SET ud.progresso = ud.progresso + NEW.quantidade
+     WHERE ud.usuario_id = NEW.usuario_id             <span class="c">-- ...deste usuário</span>
+       AND ud.status = 'em_andamento'                 <span class="c">-- ...que ainda não terminaram</span>
+       AND d.habito_id = NEW.habito_id                <span class="c">-- ...do mesmo hábito</span>
+       AND NEW.data_registro BETWEEN d.data_inicio AND d.data_fim;  <span class="c">-- ...dentro do prazo</span>
+
+    CALL sp_verificar_conquistas(NEW.usuario_id, NEW.data_registro); <span class="c">-- 3) confere as conquistas</span>
+END</pre>
+<p><b>Por que AFTER?</b> Para que, ao verificar as conquistas (ex.: “5 refeições vegetarianas”), a consulta já <i>conte</i> o registro novo.</p>
+<p><b>Efeito cascata:</b> esse <code>UPDATE usuario_desafio</code> dispara outro trigger, o <code>trg_desafio_conclusao</code>.</p>
+</section>
+
+<section class="secao">
+<h3 style="margin-top:0">4.3 Trigger que conclui o desafio (BEFORE UPDATE)</h3>
+<pre>CREATE TRIGGER trg_desafio_conclusao
+BEFORE UPDATE ON usuario_desafio FOR EACH ROW
+BEGIN
+    DECLARE v_meta DECIMAL(10,2);
+    DECLARE v_xp   INT;
+    IF OLD.status = 'em_andamento' THEN       <span class="c">-- OLD = como a linha ERA antes do UPDATE</span>
+        SELECT meta, xp_recompensa INTO v_meta, v_xp FROM desafio WHERE id = NEW.desafio_id;
+        IF NEW.progresso &gt;= v_meta THEN       <span class="c">-- bateu a meta?</span>
+            SET NEW.status = 'concluido';
+            SET NEW.data_conclusao = CURRENT_DATE;
+            CALL sp_adicionar_xp(NEW.usuario_id, v_xp);   <span class="c">-- paga a recompensa</span>
+        END IF;
+    END IF;
+END</pre>
+<p><b>OLD × NEW:</b> num UPDATE, <code>OLD</code> é a linha antes da mudança e <code>NEW</code> é a linha depois. O teste <code>OLD.status = 'em_andamento'</code> garante que a recompensa só é paga uma vez.</p>
+
+<h3>4.4 Procedure que soma XP e recalcula o nível</h3>
+<pre>CREATE PROCEDURE sp_adicionar_xp(IN p_usuario INT, IN p_xp INT)
+BEGIN
+    DECLARE v_novo_xp INT;
+    SELECT xp_total + p_xp INTO v_novo_xp FROM usuario WHERE id = p_usuario;  <span class="c">-- XP novo</span>
+    UPDATE usuario
+       SET xp_total = v_novo_xp,
+           nivel_id = (SELECT n.id FROM nivel n              <span class="c">-- o maior nível cujo</span>
+                        WHERE n.xp_minimo &lt;= v_novo_xp      <span class="c">-- mínimo cabe no XP</span>
+                        ORDER BY n.xp_minimo DESC LIMIT 1)
+     WHERE id = p_usuario;
+END</pre>
+<p><b>Por que uma procedure?</b> Porque 3 lugares dão XP (registro, desafio e conquista). Com a regra num lugar só, mudar a regra do nível significa mudar um único ponto.</p>
+
+<h3>4.5 A view do ranking</h3>
+<pre>CREATE VIEW vw_ranking AS
+SELECT RANK() OVER (ORDER BY u.xp_total DESC) AS posicao,   <span class="c">-- posição, empate = mesma posição</span>
+       u.id, u.nome, u.cidade, n.nome AS nivel, u.xp_total,
+       (SELECT COUNT(*) FROM usuario_conquista uc            <span class="c">-- subconsulta correlacionada:</span>
+         WHERE uc.usuario_id = u.id) AS conquistas            <span class="c">-- conta as conquistas de cada u</span>
+  FROM usuario u
+  LEFT JOIN nivel n ON n.id = u.nivel_id;                    <span class="c">-- LEFT: mostra o usuário mesmo sem nível</span></pre>
+
+<h3>4.6 Exemplo completo: 1 refeição vegetariana do Lucas</h3>
+<table>
+  <thead><tr><th>Passo</th><th>Quem faz</th><th>Resultado</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><code>trg_registro_calcula_co2</code></td><td>co2_kg = 1 × (−2,4) = −2,4 kg</td></tr>
+    <tr><td>2</td><td><code>trg_registro_gamificacao</code> → <code>sp_adicionar_xp</code></td><td>+8 XP</td></tr>
+    <tr><td>3</td><td>UPDATE em <code>usuario_desafio</code> → <code>trg_desafio_conclusao</code></td><td>“Prato Verde” 4 → 5 = concluído, +100 XP</td></tr>
+    <tr><td>4</td><td><code>sp_verificar_conquistas</code> → <code>sp_conceder_conquista</code></td><td>conquista “Prato Verde”, +60 XP</td></tr>
+    <tr><td colspan="2"><b>Total</b></td><td><b>+168 XP</b>, tudo na mesma transação</td></tr>
+  </tbody>
+</table>
+</section>
+
+<!-- ============================================================ -->
+<section class="secao">
+<h2>5. Perguntas difíceis (e como responder)</h2>
+<p class="pequeno">As perguntas básicas (por que trigger, N:N, normalização, DECIMAL, SQL injection) estão na parte 14 do PDF de documentação. Aqui estão as mais difíceis.</p>
+
+<div class="q"><b>“E se dois registros do mesmo usuário chegarem exatamente ao mesmo tempo?”</b>
+Resposta honesta: a <code>sp_adicionar_xp</code> primeiro <i>lê</i> o XP e depois <i>grava</i> o novo valor. Com dois acessos simultâneos, os dois poderiam ler o mesmo valor, e um XP se perderia (<i>lost update</i>). No projeto isso não acontece porque é um usuário por vez, mas num sistema real eu trocaria por <code>UPDATE usuario SET xp_total = xp_total + p_xp</code>, que é atômico e trava a linha durante a transação, e só depois recalcularia o nível.</div>
+
+<div class="q"><b>“Os ids dos registros pulam (36, depois 42, 43). Por quê?”</b>
+O <code>AUTO_INCREMENT</code> reserva o número no momento do INSERT. Se o INSERT falha (por exemplo, por uma restrição CHECK nos testes) ou é desfeito com ROLLBACK, o número é perdido e não é reaproveitado. É o comportamento normal do MySQL, e o id não precisa ser sequencial: só precisa ser único.</div>
+
+<div class="q"><b>“Por que o site não conecta direto no MySQL? Para que serve a API?”</b>
+O navegador não fala o protocolo do MySQL, e se falasse, a senha do banco ficaria exposta no código do site, que qualquer um pode ver. A API fica no servidor, guarda a senha (no arquivo <code>.env</code>), valida os dados e só executa os comandos permitidos.</div>
+
+<div class="q"><b>“O que é esse arquivo .env?”</b>
+Um arquivo de configuração com a senha do banco. Ele fica fora do código e fora do Git (está no <code>.gitignore</code>), para a senha nunca ir parar no GitHub.</div>
+
+<div class="q"><b>“E se o fator de emissão do carro mudar amanhã?”</b>
+Os registros antigos continuam com o CO₂ calculado na época, porque o valor está guardado em <code>co2_kg</code>. Só os registros novos usam o fator novo. Esse é justamente o motivo de guardar o valor calculado.</div>
+
+<div class="q"><b>“O que acontece se eu apagar um usuário?”</b>
+Os registros, participações, conquistas e conteúdos dele são apagados junto, por causa do <code>ON DELETE CASCADE</code>. Isso evita dados órfãos e atende à LGPD (direito de exclusão).</div>
+
+<div class="q"><b>“E se eu tentar apagar um hábito?”</b>
+Se ele já tiver registros, dá erro 1451, porque a FK é RESTRICT. Assim o histórico não se perde. Para tirar um hábito de uso, o certo seria uma coluna <code>ativo</code>, não apagar.</div>
+
+<div class="q"><b>“Por que o EXPLAIN mostra que o índice não foi usado?”</b>
+A tabela tem poucas dezenas de linhas, e mais da metade é do mesmo usuário. Para o otimizador, ler tudo é mais barato do que passar pelo índice. O índice aparece em <code>possible_keys</code>, e com <code>FORCE INDEX</code> ele é usado (type = range). Com milhares de linhas, o otimizador escolheria o índice sozinho.</div>
+
+<div class="q"><b>“Por que a coluna co2_kg aceita NULL?”</b>
+Porque quem a preenche é o trigger, e não quem faz o INSERT. Ela poderia ser NOT NULL: no MySQL 8 o NOT NULL é verificado <i>depois</i> do trigger BEFORE. Seria uma melhoria.</div>
+
+<div class="q"><b>“O status ‘falhou’ dos desafios é usado?”</b>
+Ele existe no ENUM, mas hoje nada o aplica sozinho quando o prazo vence. A melhoria seria um <b>EVENT</b> do MySQL (uma tarefa agendada) que rodasse todo dia e marcasse como “falhou” os desafios vencidos sem a meta batida.</div>
+
+<div class="q"><b>“O usuário da aplicação é o root?”</b>
+Não. Criei o usuário <code>ecoquest_app</code>, só com SELECT, INSERT, UPDATE e DELETE no banco ecoquest. Ele não consegue apagar tabelas nem ver outros bancos: é o princípio do menor privilégio. Os triggers funcionam mesmo assim porque rodam com a permissão de quem os criou (o DEFINER).</div>
+
+<div class="q"><b>“O que é utf8mb4?”</b>
+O conjunto de caracteres que aceita qualquer caractere Unicode, inclusive acentos e emojis (os ícones das conquistas são emojis). O “utf8” antigo do MySQL não aceita emojis.</div>
+
+<div class="q"><b>“Qual a diferença entre WHERE e HAVING?”</b>
+WHERE filtra linhas <i>antes</i> do agrupamento e não pode usar COUNT/SUM. HAVING filtra os <i>grupos</i> depois do GROUP BY e pode. Exemplo: <code>HAVING COUNT(*) &gt; 2</code>.</div>
+
+<div class="q"><b>“O que você faria diferente / melhoraria?”</b>
+Login com senha em bcrypt, o EVENT para os desafios vencidos, a correção de concorrência do XP, as perguntas dos quizzes em tabelas próprias e fatores de emissão de fontes oficiais. Ter uma resposta pronta para essa pergunta mostra maturidade.</div>
+
+<div class="caixa laranja"><b>Se você não souber uma resposta:</b> não invente. Diga: <i>“Não sei de cabeça, mas posso conferir no banco agora.”</i> E use: <code>DESCRIBE tabela;</code> (colunas), <code>SHOW CREATE TABLE tabela;</code> (restrições), <code>SHOW CREATE TRIGGER nome;</code> (código do trigger), <code>SHOW TRIGGERS;</code>. Saber <i>onde procurar</i> também conta ponto.</div>
+</section>
+
+<!-- ============================================================ -->
+<section class="secao">
+<h2>6. Como montar uma consulta na hora</h2>
+<p>Quando o professor pedir uma consulta, monte nesta ordem, respondendo uma pergunta de cada vez:</p>
+<table>
+  <thead><tr><th style="width:20%">Cláusula</th><th>Pergunta que ela responde</th></tr></thead>
+  <tbody>
+    <tr><td><code>SELECT</code></td><td>Quais colunas eu quero ver?</td></tr>
+    <tr><td><code>FROM</code></td><td>De qual tabela principal?</td></tr>
+    <tr><td><code>JOIN … ON</code></td><td>Preciso de dado de outra tabela? Ligue pela FK = PK.</td></tr>
+    <tr><td><code>WHERE</code></td><td>Quais linhas me interessam?</td></tr>
+    <tr><td><code>GROUP BY</code></td><td>Quero totais/contagens <i>por</i> alguma coisa?</td></tr>
+    <tr><td><code>HAVING</code></td><td>Quero filtrar pelos totais?</td></tr>
+    <tr><td><code>ORDER BY</code></td><td>Em que ordem? (<code>DESC</code> = do maior para o menor)</td></tr>
+    <tr><td><code>LIMIT</code></td><td>Só os primeiros N?</td></tr>
+  </tbody>
+</table>
+<div class="caixa verde"><b>Regras que evitam 90% dos erros:</b>
+<ul style="margin:4pt 0 0">
+  <li>Toda coluna no SELECT que <b>não</b> está dentro de COUNT/SUM/AVG precisa estar no <b>GROUP BY</b>.</li>
+  <li>Ligações mais usadas: <code>registro_habito.usuario_id = usuario.id</code>, <code>registro_habito.habito_id = habito.id</code>, <code>habito.categoria_id = categoria.id</code>, <code>usuario.nivel_id = nivel.id</code>.</li>
+  <li>Textos e datas vão entre aspas simples: <code>WHERE cidade = 'Recife'</code>, <code>WHERE data_registro &gt;= '2026-11-25'</code>.</li>
+  <li>Quer incluir quem tem zero? Use <b>LEFT JOIN</b> e conte uma coluna da tabela da direita: <code>COUNT(r.id)</code>, não <code>COUNT(*)</code>.</li>
+  <li>Se o professor pedir para <b>alterar</b> dados, comece com <code>START TRANSACTION;</code> e termine com <code>ROLLBACK;</code> para desfazer depois.</li>
+</ul></div>
+
+<h2 style="margin-top:14pt">7. Exercícios (faça no Workbench antes de olhar o gabarito)</h2>
+<p class="pequeno">Os resultados do gabarito são de hoje e podem mudar um pouco depois que você registrar coisas no site.</p>
+<ol style="list-style:none;padding-left:0">
+  <li><span class="ex-n">E1</span> Liste o nome e a cidade de todos os usuários, em ordem alfabética.</li>
+  <li><span class="ex-n">E2</span> Mostre os usuários com 500 XP ou mais, do maior para o menor.</li>
+  <li><span class="ex-n">E3</span> Quantos registros de hábito cada usuário tem? (inclua quem tem 0)</li>
+  <li><span class="ex-n">E4</span> Qual hábito mais emite CO₂ por unidade?</li>
+  <li><span class="ex-n">E5</span> Mostre o nome de cada usuário e o <b>nome</b> do nível dele (não o número).</li>
+  <li><span class="ex-n">E6</span> Quais usuários têm mais de 2 conquistas?</li>
+  <li><span class="ex-n">E7</span> Existe algum desafio do qual ninguém participa?</li>
+  <li><span class="ex-n">E8</span> Quantos hábitos existem em cada categoria?</li>
+  <li><span class="ex-n">E9</span> Qual a média, o maior, o menor e a soma do XP dos usuários?</li>
+  <li><span class="ex-n">E10</span> Quantos km foram registrados em cada hábito de Transporte (categoria 1)?</li>
+  <li><span class="ex-n">E11</span> Quem já concluiu algum desafio, qual e quando?</li>
+  <li><span class="ex-n">E12</span> Para cada conquista, quantos usuários a possuem? (inclua as que ninguém tem)</li>
+  <li><span class="ex-n">E13</span> <b>Desafio:</b> dentro de uma transação, insira 1 refeição vegetariana para a Beatriz (id 6), mostre o XP dela antes e depois e desfaça com ROLLBACK.</li>
+</ol>
+</section>
+
+<section class="secao">
+<h2>Gabarito</h2>
+<pre><span class="c">-- E1</span>
+SELECT nome, cidade FROM usuario ORDER BY nome;                  <span class="c">-- 6 linhas, começa por Beatriz Nunes</span>
+
+<span class="c">-- E2</span>
+SELECT nome, xp_total FROM usuario WHERE xp_total &gt;= 500 ORDER BY xp_total DESC;
+<span class="c">-- Juliana 1882, Mariana 1224, Pedro 685, Lucas 602</span>
+
+<span class="c">-- E3  (LEFT JOIN + COUNT(r.id) para contar 0 de quem não tem registros)</span>
+SELECT u.nome, COUNT(r.id) AS registros
+  FROM usuario u LEFT JOIN registro_habito r ON r.usuario_id = u.id
+ GROUP BY u.id, u.nome ORDER BY registros DESC;                  <span class="c">-- Lucas 22, Juliana 5, ...</span>
+
+<span class="c">-- E4</span>
+SELECT descricao, unidade, fator_emissao FROM habito ORDER BY fator_emissao DESC LIMIT 1;
+<span class="c">-- Refeição com carne vermelha, 3,3 kg por refeição</span>
+
+<span class="c">-- E5</span>
+SELECT u.nome, n.nome AS nivel FROM usuario u JOIN nivel n ON n.id = u.nivel_id ORDER BY u.nome;
+
+<span class="c">-- E6  (HAVING porque o filtro é sobre a contagem)</span>
+SELECT u.nome, COUNT(*) AS conquistas
+  FROM usuario_conquista uc JOIN usuario u ON u.id = uc.usuario_id
+ GROUP BY u.id, u.nome HAVING COUNT(*) &gt; 2 ORDER BY conquistas DESC;
+<span class="c">-- Juliana 5, Lucas 4, Mariana 3</span>
+
+<span class="c">-- E7  (NOT EXISTS)</span>
+SELECT d.titulo FROM desafio d
+ WHERE NOT EXISTS (SELECT 1 FROM usuario_desafio ud WHERE ud.desafio_id = d.id);
+<span class="c">-- Garrafa Companheira</span>
+
+<span class="c">-- E8</span>
+SELECT c.nome AS categoria, COUNT(h.id) AS habitos
+  FROM categoria c LEFT JOIN habito h ON h.categoria_id = c.id
+ GROUP BY c.id, c.nome ORDER BY habitos DESC;
+<span class="c">-- Resíduos 3, Transporte 3, Alimentação 2, Energia 2, Água 1</span>
+
+<span class="c">-- E9</span>
+SELECT ROUND(AVG(xp_total)) AS media, MAX(xp_total) AS maior,
+       MIN(xp_total) AS menor, SUM(xp_total) AS total FROM usuario;
+<span class="c">-- média 828, maior 1882, menor 115, total 4968</span>
+
+<span class="c">-- E10</span>
+SELECT h.descricao, SUM(r.quantidade) AS total_km
+  FROM registro_habito r JOIN habito h ON h.id = r.habito_id
+ WHERE h.categoria_id = 1
+ GROUP BY h.id, h.descricao ORDER BY total_km DESC;
+<span class="c">-- Bicicleta 84,5 · Carro 55 · Ônibus 25</span>
+
+<span class="c">-- E11  (JOIN de 3 tabelas)</span>
+SELECT u.nome, d.titulo, ud.data_conclusao
+  FROM usuario_desafio ud
+  JOIN usuario u ON u.id = ud.usuario_id
+  JOIN desafio d ON d.id = ud.desafio_id
+ WHERE ud.status = 'concluido';
+<span class="c">-- Mariana e Juliana: Semana sem Carro; Juliana: Prato Verde</span>
+
+<span class="c">-- E12  (LEFT JOIN para mostrar as que têm 0)</span>
+SELECT c.nome, COUNT(uc.usuario_id) AS quantos_tem
+  FROM conquista c LEFT JOIN usuario_conquista uc ON uc.conquista_id = c.id
+ GROUP BY c.id, c.nome ORDER BY quantos_tem DESC;
+<span class="c">-- Primeiro Passo 6, Carbono Negativo 5, ..., Pedalador 0, Reciclador 0</span>
+
+<span class="c">-- E13</span>
+START TRANSACTION;
+SELECT nome, xp_total FROM usuario WHERE id = 6;                   <span class="c">-- antes</span>
+INSERT INTO registro_habito (usuario_id, habito_id, quantidade) VALUES (6, 7, 1);
+SELECT nome, xp_total FROM usuario WHERE id = 6;                   <span class="c">-- depois: o trigger somou XP</span>
+SELECT * FROM registro_habito ORDER BY id DESC LIMIT 1;            <span class="c">-- co2_kg = -2.400</span>
+ROLLBACK;
+SELECT nome, xp_total FROM usuario WHERE id = 6;                   <span class="c">-- voltou ao valor de antes</span></pre>
+
+<h3>Checklist final (marque antes de dormir)</h3>
+<ul class="check">
+  <li>Consigo falar a apresentação de 1 minuto sem ler.</li>
+  <li>Sei explicar a diferença entre PK, FK e PK composta usando uma tabela do projeto.</li>
+  <li>Sei dizer por que existem tabelas associativas e citar as 3.</li>
+  <li>Sei explicar BEFORE × AFTER e OLD × NEW.</li>
+  <li>Sei contar o que acontece com uma refeição vegetariana (+168 XP).</li>
+  <li>Fiz os 13 exercícios no Workbench.</li>
+  <li>Rodei <code>SHOW TRIGGERS FROM ecoquest;</code> e apareceram os 4 triggers.</li>
+</ul>
+</section>
+
+</body>
+</html>

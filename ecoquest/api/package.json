@@ -1,0 +1,20 @@
+{
+  "name": "ecoquest-api",
+  "version": "1.0.0",
+  "description": "API REST do EcoQuest — conecta o site ao banco MySQL",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "sql": "node --env-file=.env consulta.js",
+    "test": "node --env-file=.env teste_api.js",
+    "demo": "node --env-file=.env preparar_demo.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}
